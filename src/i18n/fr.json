@@ -9,13 +9,25 @@
     "cards": "Cartes et budget",
     "calendar": "Calendrier des paies",
     "simulator": "Simulateur",
-    "checklist": "Plan d'action"
+    "checklist": "Plan d'action",
+    "help": "Mode d'emploi"
   },
   "strategy": {
-    "avalanche": { "label": "Avalanche", "blurb": "Les minimums d'abord, puis chaque dollar de plus à la carte au taux le plus élevé. Le moins d'intérêts au total." },
-    "snowball": { "label": "Boule de neige", "blurb": "Les minimums d'abord, puis le plus petit solde. La première victoire la plus rapide." },
-    "hybrid": { "label": "Hybride", "blurb": "Réserve l'argent des relevés qui se terminent avant votre prochaine paie, ramène les cartes sous 30 % d'utilisation, puis applique l'Avalanche." },
-    "minimum": { "label": "Minimums seulement" }
+    "avalanche": {
+      "label": "Avalanche",
+      "blurb": "Les minimums d'abord, puis chaque dollar de plus à la carte au taux le plus élevé. Le moins d'intérêts au total."
+    },
+    "snowball": {
+      "label": "Boule de neige",
+      "blurb": "Les minimums d'abord, puis le plus petit solde. La première victoire la plus rapide."
+    },
+    "hybrid": {
+      "label": "Hybride",
+      "blurb": "Réserve l'argent des relevés qui se terminent avant votre prochaine paie, ramène les cartes sous 30 % d'utilisation, puis applique l'Avalanche."
+    },
+    "minimum": {
+      "label": "Minimums seulement"
+    }
   },
   "sample": {
     "travel": "Visa Voyages Récompenses",
@@ -35,7 +47,8 @@
     "nextPayment": "Prochain paiement",
     "missed_one": "Ce plan prévoit encore {{count}} paiement en retard ({{fees}} de frais de retard). Consultez l'onglet Cartes et budget.",
     "missed_many": "Ce plan prévoit encore {{count}} paiements en retard ({{fees}} de frais de retard). Consultez l'onglet Cartes et budget.",
-    "missed_other": "Ce plan prévoit encore {{count}} paiements en retard ({{fees}} de frais de retard). Consultez l'onglet Cartes et budget."
+    "missed_other": "Ce plan prévoit encore {{count}} paiements en retard ({{fees}} de frais de retard). Consultez l'onglet Cartes et budget.",
+    "howTo": "Nouveau? Voyez comment ça marche"
   },
   "footer": {
     "disclaimer": "Estimations seulement — chaque émetteur calcule les intérêts et les minimums à sa façon. Ceci n'est pas un conseil financier. Vos données restent dans ce navigateur.",
@@ -148,7 +161,11 @@
     "title": "Plan d'action",
     "progress": "{{done}} sur {{total}} faits",
     "empty": "Ajoutez une carte avec un solde pour obtenir votre plan d'action.",
-    "group": { "urgent": "À faire maintenant", "do": "Cette semaine", "later": "Étapes et suivi" },
+    "group": {
+      "urgent": "À faire maintenant",
+      "do": "Cette semaine",
+      "later": "Étapes et suivi"
+    },
     "hardship": {
       "title": "Appelez {{card}} au sujet d'un programme d'aide financière",
       "detail": "Il manque {{amount}} par mois à votre budget pour couvrir les minimums. Commencez par la carte au taux le plus élevé; le script se trouve dans l'onglet Cartes et budget."
@@ -197,6 +214,92 @@
     "review": {
       "title": "Mettez vos soldes à jour à chaque fin de relevé",
       "detail": "Le plan suppose qu'aucun nouvel achat n'est fait. Mettez-le à jour chaque mois pour que les dates restent exactes."
+    }
+  },
+  "help": {
+    "title": "Comment utiliser DebtFlow",
+    "lead": "Entrez vos cartes et votre budget une seule fois. DebtFlow vous indique ensuite exactement quoi payer à chaque paie, pour qu'aucun minimum ne soit en retard et que vous payiez le moins d'intérêts possible.",
+    "goto": "Ouvrir {{tab}}",
+    "quick": {
+      "title": "Démarrage rapide — environ 5 minutes",
+      "steps": [
+        "Explorez l'exemple, puis cliquez sur « Commencer avec mes cartes » au-dessus du titre pour l'effacer.",
+        "Dans Cartes et budget, entrez chaque carte à partir de votre dernier relevé. Utilisez « Ajouter une carte » au besoin.",
+        "Dans le panneau Budget et paies, entrez votre budget mensuel pour vos dettes, votre fréquence de paie et votre prochaine paie.",
+        "Choisissez une stratégie en haut de la page. Vous hésitez? L'Avalanche coûte le moins cher.",
+        "Ouvrez le Calendrier des paies et faites chaque paiement indiqué, le jour de paie indiqué."
+      ]
+    },
+    "fields": {
+      "title": "Où trouver chaque montant",
+      "sub": "Tout se trouve sur votre relevé mensuel ou dans votre contrat de titulaire de carte.",
+      "items": [
+        {
+          "k": "Solde",
+          "v": "Ce que vous devez aujourd'hui : votre relevé ou votre application bancaire."
+        },
+        {
+          "k": "Taux annuel (achats)",
+          "v": "La section « Taux d'intérêt » de votre relevé."
+        },
+        {
+          "k": "Fin du relevé le",
+          "v": "Le dernier jour de la période du relevé."
+        },
+        {
+          "k": "Paiement dû le",
+          "v": "La date d'échéance du paiement sur votre relevé."
+        },
+        {
+          "k": "Règle du minimum",
+          "v": "Votre contrat de titulaire, p. ex. « 10 $ ou 2 % du solde, plus les intérêts ». Introuvable? Divisez le minimum du dernier relevé par son solde et entrez ce %."
+        },
+        {
+          "k": "Frais de retard",
+          "v": "Votre contrat de titulaire. Entrez 0 s'il n'y en a pas."
+        }
+      ]
+    },
+    "strategies": {
+      "title": "Quelle stratégie choisir",
+      "avalanche": "Vous voulez payer le moins d'intérêts au total. Le choix par défaut.",
+      "snowball": "Vous avez besoin d'une victoire rapide pour rester motivé : le plus petit solde passe en premier.",
+      "hybrid": "Votre paie est irrégulière, une échéance tombe juste avant la paie ou vous allez demander du crédit. Coûte un peu plus d'intérêts que l'Avalanche.",
+      "note": "Les trois paient d'abord tous les minimums; elles ne diffèrent que par la carte qui reçoit l'argent supplémentaire. Changez quand vous voulez : tous les écrans se mettent à jour."
+    },
+    "calendar": {
+      "title": "Lire le calendrier des paies",
+      "payday": "L'argent arrive. Les paiements de ce jour proviennent de cette paie.",
+      "due": "Le minimum de cette carte est dû ce jour-là.",
+      "extra": "Un paiement en plus du minimum, versé sur votre carte cible.",
+      "closes": "Le relevé se termine et le prochain minimum est fixé.",
+      "note": "Payez le jour de la paie, pas à l'échéance : payer tôt, c'est moins de jours d'intérêts. Sur téléphone, la liste sous le calendrier décrit chaque paiement."
+    },
+    "sim": {
+      "title": "Tester des paiements supplémentaires",
+      "body": "Dans le Simulateur, déplacez le curseur de {{min}} à {{max}} par mois. Vous verrez la nouvelle date sans dettes, les intérêts économisés et quand chaque carte cesse de générer des intérêts. Le montant supplémentaire s'applique aussi à votre calendrier : remettez-le à {{min}} si vous ne faites qu'explorer."
+    },
+    "short": {
+      "title": "Si votre budget ne couvre pas les minimums",
+      "body": "Une bannière orangée apparaît dans Cartes et budget avec le manque exact par mois. Agissez avant la prochaine échéance : réduisez vos dépenses, appelez l'émetteur au taux le plus élevé avec le script prêt à l'emploi et consultez un conseiller en crédit sans but lucratif."
+    },
+    "assume": {
+      "title": "Ce que les calculs supposent",
+      "items": [
+        "Aucun nouvel achat sur aucune carte.",
+        "Les intérêts sont calculés chaque jour selon votre taux annuel ÷ 365.",
+        "Aucun taux majoré ni promotionnel. Mettez le taux à jour s'il change.",
+        "« Fin des intérêts » est le jour où une carte atteint {{zero}}. Payez aussi le relevé suivant en entier pour retrouver le délai de grâce.",
+        "Mettez vos soldes à jour à chaque fin de relevé pour garder des dates exactes."
+      ]
+    },
+    "privacy": {
+      "title": "Vos données",
+      "items": [
+        "Tout reste dans ce navigateur, sur cet appareil. Aucun compte, rien n'est envoyé à un serveur.",
+        "N'entrez jamais un numéro de carte. DebtFlow n'en a pas besoin.",
+        "Effacer les données du navigateur efface votre plan, et « Charger les données d'exemple » remplace vos cartes."
+      ]
     }
   }
 }

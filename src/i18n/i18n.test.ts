@@ -14,7 +14,7 @@ const base = (k: string) => k.replace(/_(one|many|other)$/, '');
 const vars = (s: string) => [...s.matchAll(/{{(\w+)}}|<(\w+)>/g)].map((m) => m[1] ?? m[2]).sort().join(',');
 
 describe('translation files', () => {
-  const E = flat(en as Tree), F = flat(fr as Tree);
+  const E = flat(en as unknown as Tree), F = flat(fr as unknown as Tree);
   it('same keys in both languages (plural forms aside)', () => {
     expect([...new Set(Object.keys(F).map(base))].sort()).toEqual([...new Set(Object.keys(E).map(base))].sort());
   });

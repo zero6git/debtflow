@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
-import { CalendarDays, CreditCard as CardIcon, ListChecks, LineChart, RotateCcw, Sparkles } from 'lucide-react';
+import { BookOpen, CalendarDays, CreditCard as CardIcon, ListChecks, LineChart, RotateCcw, Sparkles } from 'lucide-react';
 import type { Profile } from './types';
 import { STRATEGY_IDS } from './strategies';
 import { loadProfile, saveProfile } from './storage';
@@ -12,6 +12,7 @@ import { LANGS, type Lang } from './i18n/format';
 import { CardsTab } from './components/CardsTab';
 import { CalendarTab } from './components/CalendarTab';
 import { ChecklistTab } from './components/ChecklistTab';
+import { HelpTab } from './components/HelpTab';
 // Recharts is ~460 kB: load it only when the Simulator tab opens.
 const SimulatorTab = lazy(() => import('./components/SimulatorTab').then((m) => ({ default: m.SimulatorTab })));
 
@@ -20,6 +21,7 @@ const TABS = [
   { id: 'calendar', icon: CalendarDays },
   { id: 'simulator', icon: LineChart },
   { id: 'checklist', icon: ListChecks },
+  { id: 'help', icon: BookOpen },
 ] as const;
 type TabId = (typeof TABS)[number]['id'];
 
@@ -106,6 +108,10 @@ export default function App() {
                 onClick={() => setProfile({ ...sampleProfile(), isSample: false, cards: [blankCard()], checklistDone: {} })}>
                 {t('hero.startOwn')}
               </button>
+              <span aria-hidden>·</span>
+              <button className="font-semibold text-emerald-700 underline dark:text-emerald-400" onClick={() => go('help')}>
+                {t('hero.howTo')}
+              </button>
             </p>
           )}
           <h1 className="text-3xl font-bold leading-tight sm:text-5xl">
@@ -148,6 +154,7 @@ export default function App() {
           </Suspense>
         )}
         {tab === 'checklist' && <ChecklistTab profile={profile} update={update} plan={plan} today={today} />}
+        {tab === 'help' && <HelpTab go={go} strategy={profile.strategy} setStrategy={(s) => update((p) => ({ ...p, strategy: s }))} />}
       </main>
 
       <footer className="mx-auto max-w-6xl px-4 pb-10 text-xs muted">

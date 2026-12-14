@@ -25,8 +25,8 @@ src/
                         format.ts (en-CA / fr-CA money, dates, ordinals, weekday names)
   storage.ts            localStorage adapter (replace with Supabase/Firebase. Only load/save are called)
   sample.ts             One-click demo profile
-  components/           CardsTab, CalendarTab, SimulatorTab, ChecklistTab
-  App.tsx               State, hash routing (#cards #calendar #simulator #checklist), headline KPIs
+  components/           CardsTab, CalendarTab, SimulatorTab, ChecklistTab, HelpTab (in-app how-to)
+  App.tsx               State, hash routing (#cards #calendar #simulator #checklist #help), headline KPIs
 ```
 
 ### Engine: each simulated day

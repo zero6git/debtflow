@@ -9,13 +9,25 @@
     "cards": "Cards & budget",
     "calendar": "Payday calendar",
     "simulator": "Simulator",
-    "checklist": "Checklist"
+    "checklist": "Checklist",
+    "help": "How to use"
   },
   "strategy": {
-    "avalanche": { "label": "Avalanche", "blurb": "Minimums first, then every extra dollar to the highest APR. Lowest total interest." },
-    "snowball": { "label": "Snowball", "blurb": "Minimums first, then the smallest balance. Fastest first win." },
-    "hybrid": { "label": "Smart Hybrid", "blurb": "Holds cash for statements closing before your next paycheque, gets cards under 30% utilization, then Avalanche." },
-    "minimum": { "label": "Minimums only" }
+    "avalanche": {
+      "label": "Avalanche",
+      "blurb": "Minimums first, then every extra dollar to the highest APR. Lowest total interest."
+    },
+    "snowball": {
+      "label": "Snowball",
+      "blurb": "Minimums first, then the smallest balance. Fastest first win."
+    },
+    "hybrid": {
+      "label": "Smart Hybrid",
+      "blurb": "Holds cash for statements closing before your next paycheque, gets cards under 30% utilization, then Avalanche."
+    },
+    "minimum": {
+      "label": "Minimums only"
+    }
   },
   "sample": {
     "travel": "Travel Rewards Visa",
@@ -34,7 +46,8 @@
     "minNeverFinish": "minimums never finish",
     "nextPayment": "Next payment",
     "missed_one": "This plan still misses {{count}} payment ({{fees}} in late fees). See the Cards tab.",
-    "missed_other": "This plan still misses {{count}} payments ({{fees}} in late fees). See the Cards tab."
+    "missed_other": "This plan still misses {{count}} payments ({{fees}} in late fees). See the Cards tab.",
+    "howTo": "New here? See how it works"
   },
   "footer": {
     "disclaimer": "Estimates only — issuers differ in how they compute interest and minimums. Not financial advice. Data stays in this browser.",
@@ -144,7 +157,11 @@
     "title": "Recovery checklist",
     "progress": "{{done}} of {{total}} done",
     "empty": "Add a card with a balance to get your checklist.",
-    "group": { "urgent": "Do now", "do": "This week", "later": "Milestones & upkeep" },
+    "group": {
+      "urgent": "Do now",
+      "do": "This week",
+      "later": "Milestones & upkeep"
+    },
     "hardship": {
       "title": "Call {{card}} about a hardship program",
       "detail": "Your budget is {{amount}}/month short of the minimums. Start with the highest-APR card; the script is on the Cards tab."
@@ -191,6 +208,92 @@
     "review": {
       "title": "Re-enter balances after each statement closes",
       "detail": "The plan assumes no new purchases. Update it monthly so the dates stay true."
+    }
+  },
+  "help": {
+    "title": "How to use DebtFlow",
+    "lead": "Enter your cards and budget once. DebtFlow then tells you exactly what to pay on each payday, so no minimum is late and you pay as little interest as possible.",
+    "goto": "Open {{tab}}",
+    "quick": {
+      "title": "Quick start — about 5 minutes",
+      "steps": [
+        "Explore the sample, then click “Start with my own cards” above the headline to clear it.",
+        "On Cards & budget, enter each card from your latest statement. Use “Add card” for more.",
+        "In the Cash flow panel, enter your monthly debt budget, how often you're paid and your next payday.",
+        "Pick a strategy at the top of the page. Not sure? Avalanche costs the least.",
+        "Open the Payday calendar and make each payment it lists, on the payday it lists."
+      ]
+    },
+    "fields": {
+      "title": "Where to find each number",
+      "sub": "Everything is on your monthly statement or cardholder agreement.",
+      "items": [
+        {
+          "k": "Balance",
+          "v": "What you owe today: your statement or banking app."
+        },
+        {
+          "k": "Purchase APR",
+          "v": "The “Interest rates” box on your statement."
+        },
+        {
+          "k": "Statement closes on",
+          "v": "The last day of the statement period."
+        },
+        {
+          "k": "Payment due on",
+          "v": "The payment due date on your statement."
+        },
+        {
+          "k": "Minimum rule",
+          "v": "Your cardholder agreement, e.g. “$10 or 2% of the balance, plus interest”. Can't find it? Divide last statement's minimum by its balance and enter that %."
+        },
+        {
+          "k": "Late fee",
+          "v": "Your cardholder agreement. Enter 0 if there is none."
+        }
+      ]
+    },
+    "strategies": {
+      "title": "Which strategy to pick",
+      "avalanche": "You want the lowest total interest. The default choice.",
+      "snowball": "You need a quick win to stay motivated: the smallest balance goes first.",
+      "hybrid": "Your pay is irregular, a due date falls just before payday, or you're about to apply for credit. Costs a little more interest than Avalanche.",
+      "note": "All three pay every minimum first; they only differ in where the extra money goes. Switch any time and every screen updates."
+    },
+    "calendar": {
+      "title": "Reading the payday calendar",
+      "payday": "Money arrives. That day's payments come from this paycheque.",
+      "due": "That card's minimum is due on this day.",
+      "extra": "An extra payment above the minimum, sent to your target card.",
+      "closes": "The statement closes and the next minimum is set.",
+      "note": "Pay on the payday, not the due date: paying early means fewer days of interest. On a phone, the list under the calendar spells out every payment."
+    },
+    "sim": {
+      "title": "Testing extra payments",
+      "body": "On the Simulator, drag the slider from {{min}} to {{max}} a month. You'll see the new debt-free date, the interest saved and when each card stops charging interest. The extra amount also applies to your calendar, so set it back to {{min}} if you're only exploring."
+    },
+    "short": {
+      "title": "If your budget doesn't cover the minimums",
+      "body": "An amber banner appears on Cards & budget with the exact monthly shortfall. Act before the next due date: trim expenses, call your highest-APR issuer with the ready-made script, and talk to a non-profit credit counsellor."
+    },
+    "assume": {
+      "title": "What the numbers assume",
+      "items": [
+        "No new purchases on any card.",
+        "Interest is charged daily at your APR ÷ 365.",
+        "No penalty or promotional rate. Update the APR if yours changes.",
+        "“Interest stops” is the day a card reaches {{zero}}. Pay the next statement in full too to get the grace period back.",
+        "Re-enter balances after each statement closes to keep the dates accurate."
+      ]
+    },
+    "privacy": {
+      "title": "Your data",
+      "items": [
+        "Everything stays in this browser on this device. No account, nothing sent to a server.",
+        "Never enter a card number. DebtFlow doesn't need one.",
+        "Clearing your browser data erases your plan, and “Load sample data” replaces your cards."
+      ]
     }
   }
 }
