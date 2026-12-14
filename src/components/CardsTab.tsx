@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { AlertTriangle, Copy, Plus, Trash2 } from 'lucide-react';
 import type { CreditCard, PayFrequency, Profile, SimResult } from '../types';
@@ -73,11 +73,24 @@ function CardEditor({ card, payoff, onChange, onRemove }: { card: CreditCard; pa
   const band = utilBand(u);
   const color = band === 'good' ? 'bg-emerald-500' : band === 'watch' ? 'bg-amber-400' : 'bg-rose-400';
   const rule = card.minRule;
+  // Two-step delete: the first click arms the button, the second removes the card.
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const id = setTimeout(() => setArmed(false), 4000);
+    return () => clearTimeout(id);
+  }, [armed]);
   return (
     <div className="panel">
       <div className="flex items-start gap-3">
         <input aria-label={t('cards.name')} className="input h-11 flex-1 font-semibold" value={card.name} onChange={(e) => onChange({ name: e.target.value })} />
-        <button aria-label={t('cards.remove', { name: card.name })} title={t('cards.remove', { name: card.name })} className="btn-ghost w-11 px-0" onClick={onRemove}><Trash2 size={16} /></button>
+        {armed ? (
+          <button className="btn-ghost border-amber-400 px-3 text-amber-800 dark:text-amber-300" onClick={onRemove} onBlur={() => setArmed(false)} autoFocus>
+            <Trash2 size={16} />{t('confirm.remove')}
+          </button>
+        ) : (
+          <button aria-label={t('cards.remove', { name: card.name })} title={t('cards.remove', { name: card.name })} className="btn-ghost w-11 px-0" onClick={() => setArmed(true)}><Trash2 size={16} /></button>
+        )}
       </div>
 
       <div className="mt-3">
@@ -94,12 +107,12 @@ function CardEditor({ card, payoff, onChange, onRemove }: { card: CreditCard; pa
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Field label={t('cards.balance')}><Num value={card.balance} onChange={(v) => onChange({ balance: v })} unit="$" /></Field>
         <Field label={t('cards.limit')}><Num value={card.limit} onChange={(v) => onChange({ limit: v })} unit="$" /></Field>
-        <Field label={t('cards.apr')}><Num value={card.apr} onChange={(v) => onChange({ apr: v })} unit="%" step={0.01} /></Field>
+        <Field label={t('cards.apr')}><Num value={card.apr} onChange={(v) => onChange({ apr: v })} unit="%" step={0.01} max={100} /></Field>
         <Field label={t('cards.lateFee')}><Num value={card.lateFee} onChange={(v) => onChange({ lateFee: v })} unit="$" /></Field>
         <Field label={t('cards.closes')}><Num value={card.closingDay} onChange={(v) => onChange({ closingDay: clampDay(v) })} min={1} max={31} /></Field>
         <Field label={t('cards.due')}><Num value={card.dueDay} onChange={(v) => onChange({ dueDay: clampDay(v) })} min={1} max={31} /></Field>
         <Field label={t('cards.minFloor')}><Num value={rule.floor} onChange={(v) => onChange({ minRule: { ...rule, floor: v } })} unit="$" /></Field>
-        <Field label={t('cards.minPct')}><Num value={rule.percentOfBalance} onChange={(v) => onChange({ minRule: { ...rule, percentOfBalance: v } })} unit="%" step={0.5} /></Field>
+        <Field label={t('cards.minPct')}><Num value={rule.percentOfBalance} onChange={(v) => onChange({ minRule: { ...rule, percentOfBalance: v } })} unit="%" step={0.5} max={100} /></Field>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
         <label className="flex min-h-11 cursor-pointer items-center gap-2">

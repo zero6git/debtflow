@@ -35,6 +35,7 @@ export default function App() {
   const { t, f } = L;
   const [profile, setProfile] = useState<Profile>(() => loadProfile() ?? sampleProfile());
   const [tab, setTab] = useState<TabId>(readHash);
+  const [confirmSample, setConfirmSample] = useState(false);
   const today = todayISO();
 
   useEffect(() => saveProfile(profile), [profile]);
@@ -160,9 +161,18 @@ export default function App() {
       <footer className="mx-auto max-w-6xl px-4 pb-10 text-xs muted">
         <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
           <span>{t('footer.disclaimer')}</span>
-          <button className="ml-auto inline-flex items-center gap-1 underline" onClick={() => setProfile(sampleProfile())}>
-            <RotateCcw size={12} /> {t('footer.loadSample')}
-          </button>
+          {confirmSample ? (
+            <span role="alertdialog" aria-label={t('confirm.loadSample')} className="ml-auto flex flex-wrap items-center gap-2 text-amber-800 dark:text-amber-300">
+              {t('confirm.loadSample')}
+              <button className="btn-ghost h-10" onClick={() => { setProfile(sampleProfile()); setConfirmSample(false); }} autoFocus>{t('confirm.replace')}</button>
+              <button className="btn-ghost h-10" onClick={() => setConfirmSample(false)}>{t('confirm.cancel')}</button>
+            </span>
+          ) : (
+            <button className="ml-auto inline-flex min-h-11 items-center gap-1 underline"
+              onClick={() => (profile.isSample ? setProfile(sampleProfile()) : setConfirmSample(true))}>
+              <RotateCcw size={12} /> {t('footer.loadSample')}
+            </button>
+          )}
         </div>
       </footer>
     </div>

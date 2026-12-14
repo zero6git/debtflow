@@ -339,7 +339,8 @@
         "Fees for returned payments (NSF), reprinted statements and, on some cards, an inactive account.",
         "Annual fees on some cards. Check that the rewards are worth more than the fee."
       ],
-      "you": "Missing every minimum once would cost {{total}} in late fees across your cards."
+      "you": "Missing every minimum once would cost {{total}} in late fees across your cards.",
+      "none": "You haven't entered any late fees. Check your cardholder agreement: most cards charge one."
     },
     "travel": {
       "title": "Paying abroad and at home",
@@ -378,5 +379,11 @@
       "cleared": "Paid off before the promo ends.",
       "warn": "Only worth it if you stop using the old card. A missed payment can cancel the promo rate."
     }
+  },
+  "confirm": {
+    "remove": "Remove?",
+    "loadSample": "Replace your cards with the sample data? This can't be undone.",
+    "replace": "Yes, replace",
+    "cancel": "Cancel"
   }
 }

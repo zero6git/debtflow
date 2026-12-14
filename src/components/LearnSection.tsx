@@ -39,7 +39,7 @@ export function LearnSection({ cards }: { cards: CreditCard[] }) {
         <Lesson title={t('learn.limit.title')} bullets={list('learn.limit.b')}
           yours={tight && tight.balance > 0 && t('learn.limit.you', { card: tight.name, pct: Math.round(utilization(tight.balance, tight.limit) * 100), left: f.money(Math.max(0, tight.limit - tight.balance)) })} />
         <Lesson title={t('learn.fees.title')} bullets={list('learn.fees.b')}
-          yours={live.length > 0 && lateTotal > 0 && t('learn.fees.you', { total: f.money(lateTotal) })} />
+          yours={live.length > 0 && (lateTotal > 0 ? t('learn.fees.you', { total: f.money(lateTotal) }) : t('learn.fees.none'))} />
         <Lesson title={t('learn.travel.title')} bullets={list('learn.travel.b')} always
           yours={
             <div className="space-y-2">
