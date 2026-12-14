@@ -301,5 +301,89 @@
         "Effacer les données du navigateur efface votre plan, et « Charger les données d'exemple » remplace vos cartes."
       ]
     }
+  },
+  "learn": {
+    "title": "Comment fonctionnent les cartes de crédit",
+    "jump": "Comment fonctionnent les cartes de crédit",
+    "lead": "Les règles derrière votre plan, calculées avec vos propres chiffres. Les règles marquées « fédéral » visent les émetteurs sous réglementation fédérale, comme les banques; les caisses et coopératives de crédit suivent les règles provinciales.",
+    "checked": "D'après l'Agence de la consommation en matière financière du Canada (ACFC). Vérifié le {{date}}.",
+    "source": "En savoir plus sur le site de l'ACFC",
+    "sourceUrl": "https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/cartes-credit/fonctionne-carte-credit.html",
+    "yours": "Vos chiffres",
+    "noCards": "Ajoutez une carte avec un solde pour voir vos propres chiffres ici.",
+    "interest": {
+      "title": "Comment les intérêts sont calculés",
+      "b": [
+        "Payez le solde complet du relevé avant l'échéance et vos nouveaux achats ne coûtent aucun intérêt.",
+        "Fédéral : les émetteurs doivent accorder un délai de grâce d'au moins 21 jours, qui commence à la fin de la période de facturation.",
+        "Si vous gardez un solde, des intérêts s'ajoutent chaque jour jusqu'au remboursement. Un minimum manqué peut faire augmenter votre taux."
+      ],
+      "you": "{{card}} à {{apr}} % vous coûte environ {{perDay}} par jour, soit {{perMonth}} par mois, en ce moment."
+    },
+    "types": {
+      "title": "Achats, avances de fonds et transferts",
+      "b": [
+        "Seuls les achats profitent du délai de grâce. Les avances de fonds, les opérations assimilées (mandats, virements, jeux de hasard) et les transferts de solde portent intérêt dès le jour même.",
+        "Les avances de fonds et les chèques de carte de crédit ont souvent un taux plus élevé, et souvent des frais.",
+        "Les transferts de solde entraînent généralement des frais, souvent un pourcentage du montant transféré."
+      ],
+      "you": "Une avance de fonds de {{advance}} sur {{card}} coûterait au moins {{amount}} d'intérêts en 30 jours à son taux d'achat, avant les frais. Le taux des avances est habituellement plus élevé."
+    },
+    "limit": {
+      "title": "Votre limite de crédit",
+      "b": [
+        "Fédéral : l'émetteur doit obtenir votre permission avant d'augmenter votre limite, et la confirmer par écrit au plus tard sur votre prochain relevé.",
+        "Dépasser la limite peut entraîner des frais. Certains émetteurs refusent, sur demande, les achats qui la dépasseraient.",
+        "Utiliser plus de 30 % d'une limite peut faire baisser votre pointage de crédit."
+      ],
+      "you": "{{card}} est à {{pct}} % de sa limite, avec {{left}} de disponible."
+    },
+    "fees": {
+      "title": "Autres frais",
+      "b": [
+        "Des frais de retard, et parfois un taux plus élevé, quand un minimum est manqué.",
+        "Des frais pour paiement refusé (provision insuffisante), réimpression de relevés et, sur certaines cartes, compte inactif.",
+        "Des frais annuels sur certaines cartes. Vérifiez que les récompenses valent plus que les frais."
+      ],
+      "you": "Manquer tous les minimums une fois coûterait {{total}} en frais de retard pour l'ensemble de vos cartes."
+    },
+    "travel": {
+      "title": "Payer à l'étranger et au pays",
+      "b": [
+        "À l'étranger, le montant est converti en dollars et des frais de conversion, souvent 2,5 %, s'ajoutent.",
+        "Le remboursement d'un achat à l'étranger peut différer du montant payé, car les taux de change bougent.",
+        "Au pays, un commerçant peut ajouter jusqu'à 2,4 % pour un paiement par carte de crédit (sauf au Québec) et doit vous en informer avant le paiement."
+      ],
+      "amount": "Achat, en dollars",
+      "fee": "Frais de conversion",
+      "result": "Frais : {{fee}} · vous payez {{total}}",
+      "surcharge": "Des frais de 2,4 % au pays ajouteraient {{fee}}."
+    },
+    "transfer": {
+      "title": "Un transfert de solde est-il avantageux?",
+      "lead": "Compare garder le solde sur la carte actuelle et le transférer vers une carte à taux promotionnel, avec le même paiement chaque mois. Une estimation, avec intérêts composés mensuellement.",
+      "card": "Solde de",
+      "custom": "Saisie manuelle",
+      "balance": "Solde à transférer",
+      "currentApr": "Taux actuel",
+      "fee": "Frais de transfert",
+      "promoApr": "Taux promotionnel",
+      "promoMonths": "Durée de la promotion (mois)",
+      "afterApr": "Taux après la promotion",
+      "payment": "Paiement mensuel",
+      "stay": "Garder",
+      "move": "Transférer",
+      "cost": "{{total}} d'intérêts et de frais",
+      "time_one": "remboursé en {{count}} mois",
+      "time_many": "remboursé en {{count}} mois",
+      "time_other": "remboursé en {{count}} mois",
+      "never": "jamais remboursé avec ce paiement",
+      "saves": "Le transfert vous fait économiser environ {{amount}}.",
+      "costs": "Garder le solde coûte environ {{amount}} de moins. Évitez le transfert.",
+      "neither": "Augmentez le paiement mensuel : à ce montant, le solde ne diminue jamais.",
+      "leftover": "Il vous resterait {{amount}} à payer à la fin de la promotion, à {{rate}} %.",
+      "cleared": "Remboursé avant la fin de la promotion.",
+      "warn": "Avantageux seulement si vous cessez d'utiliser l'ancienne carte. Un paiement manqué peut annuler le taux promotionnel."
+    }
   }
 }

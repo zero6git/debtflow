@@ -164,7 +164,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
  * Number field that can be emptied while typing (it commits only valid numbers).
  * The unit sits on the side each language puts it: "$ 900" in English, "900 $" in French; "%" trails in both.
  */
-function Num({ value, onChange, unit, step = 1, min = 0, max }: { value: number; onChange: (v: number) => void; unit?: '$' | '%'; step?: number; min?: number; max?: number }) {
+export function Num({ value, onChange, unit, step = 1, min = 0, max }: { value: number; onChange: (v: number) => void; unit?: '$' | '%'; step?: number; min?: number; max?: number }) {
   const { lng } = useLoc();
   const [draft, setDraft] = useState<string | null>(null);
   const lead = unit === '$' && lng === 'en';

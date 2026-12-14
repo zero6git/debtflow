@@ -19,13 +19,14 @@ src/
     dates.ts            Local-date helpers, payday generator (weekly/biweekly/semi-monthly/monthly)
     interest.ts         DPR, daily-compounding interest, ADB, minimum-payment rule, utilization bands
     simulate.ts         Day-by-day simulator + strategy allocation (avalanche/snowball/hybrid/minimum)
+    transfer.ts         Balance-transfer break-even (monthly-compounding estimate)
     plan.ts             Deficit check, hardship script, calendar month builder, checklist generator
     engine.test.ts
   i18n/                 en.json + fr.json (all UI text), index.ts (i18next setup, useLoc hook, setLanguage),
                         format.ts (en-CA / fr-CA money, dates, ordinals, weekday names)
   storage.ts            localStorage adapter (replace with Supabase/Firebase. Only load/save are called)
   sample.ts             One-click demo profile
-  components/           CardsTab, CalendarTab, SimulatorTab, ChecklistTab, HelpTab (in-app how-to)
+  components/           CardsTab, CalendarTab, SimulatorTab, ChecklistTab, HelpTab (in-app how-to), LearnSection (how credit cards work, from FCAC; LAST_CHECKED date inside)
   App.tsx               State, hash routing (#cards #calendar #simulator #checklist #help), headline KPIs
 ```
 

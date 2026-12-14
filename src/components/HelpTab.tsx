@@ -1,16 +1,17 @@
-import { ArrowRight, Wallet } from 'lucide-react';
+import { ArrowDown, ArrowRight, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { STRATEGY_IDS } from '../strategies';
-import type { Strategy } from '../types';
+import type { CreditCard, Strategy } from '../types';
+import { LearnSection } from './LearnSection';
 import { useLoc } from '../i18n';
 
 type TabId = 'cards' | 'calendar' | 'simulator' | 'checklist';
-interface Props { go: (tab: TabId) => void; strategy: Strategy; setStrategy: (s: Strategy) => void }
+interface Props { go: (tab: TabId) => void; strategy: Strategy; setStrategy: (s: Strategy) => void; cards: CreditCard[] }
 
 /** Which tab each quick-start step points to (null = no button). */
 const STEP_TARGETS: (TabId | null)[] = [null, 'cards', 'cards', null, 'calendar'];
 
-export function HelpTab({ go, strategy, setStrategy }: Props) {
+export function HelpTab({ go, strategy, setStrategy, cards }: Props) {
   const { t, f } = useLoc();
   const { t: rt } = useTranslation(); // returnObjects for the lists
   const steps = rt('help.quick.steps', { returnObjects: true }) as string[];
@@ -28,6 +29,10 @@ export function HelpTab({ go, strategy, setStrategy }: Props) {
       <div className="max-w-3xl">
         <h2 className="text-2xl font-bold sm:text-3xl">{t('help.title')}</h2>
         <p className="mt-2 muted">{t('help.lead')}</p>
+        <button className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+          onClick={() => document.getElementById('learn')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+          {t('learn.jump')}<ArrowDown size={14} />
+        </button>
       </div>
 
       <section className="panel">
@@ -108,6 +113,8 @@ export function HelpTab({ go, strategy, setStrategy }: Props) {
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">{privacy.map((s, i) => <li key={i}>{s}</li>)}</ul>
         </section>
       </div>
+
+      <LearnSection cards={cards} />
     </div>
   );
 }

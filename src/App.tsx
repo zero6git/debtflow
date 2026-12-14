@@ -154,7 +154,7 @@ export default function App() {
           </Suspense>
         )}
         {tab === 'checklist' && <ChecklistTab profile={profile} update={update} plan={plan} today={today} />}
-        {tab === 'help' && <HelpTab go={go} strategy={profile.strategy} setStrategy={(s) => update((p) => ({ ...p, strategy: s }))} />}
+        {tab === 'help' && <HelpTab go={go} cards={profile.cards} strategy={profile.strategy} setStrategy={(s) => update((p) => ({ ...p, strategy: s }))} />}
       </main>
 
       <footer className="mx-auto max-w-6xl px-4 pb-10 text-xs muted">

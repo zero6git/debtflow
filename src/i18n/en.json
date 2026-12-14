@@ -295,5 +295,88 @@
         "Clearing your browser data erases your plan, and “Load sample data” replaces your cards."
       ]
     }
+  },
+  "learn": {
+    "title": "How credit cards work",
+    "jump": "How credit cards work",
+    "lead": "The rules behind your plan, worked out with your own numbers. Rules marked “federal” apply to federally regulated issuers such as banks; credit unions follow provincial rules.",
+    "checked": "Based on the Financial Consumer Agency of Canada (FCAC). Last checked {{date}}.",
+    "source": "Read more on FCAC",
+    "sourceUrl": "https://www.canada.ca/en/financial-consumer-agency/services/credit-cards/credit-card-work.html",
+    "yours": "Your numbers",
+    "noCards": "Add a card with a balance to see your own numbers here.",
+    "interest": {
+      "title": "How interest is charged",
+      "b": [
+        "Pay the full statement balance by the due date and new purchases cost no interest.",
+        "Federal: issuers must give at least a 21-day grace period, starting at the end of the billing period.",
+        "Carry a balance and interest is charged every day until it's paid off. A missed minimum can raise your rate."
+      ],
+      "you": "{{card}} at {{apr}}% costs about {{perDay}} a day, or {{perMonth}} a month, right now."
+    },
+    "types": {
+      "title": "Purchases, cash advances and transfers",
+      "b": [
+        "Only purchases get the grace period. Cash advances, cash-like transactions (money orders, wire transfers, gambling) and balance transfers start charging interest the same day.",
+        "Cash advances and credit card cheques usually carry a higher rate, and often a fee.",
+        "Balance transfers usually carry a fee, often a percentage of the amount moved."
+      ],
+      "you": "A {{advance}} cash advance on {{card}} would cost at least {{amount}} in interest over 30 days at its purchase rate, before any fee. Cash rates are usually higher."
+    },
+    "limit": {
+      "title": "Your credit limit",
+      "b": [
+        "Federal: issuers need your permission before raising your limit, and must confirm it in writing by your next statement.",
+        "Going over can cost an over-limit fee. Some issuers will decline purchases that would go over, if you ask.",
+        "Using more than 30% of a limit can pull your credit score down."
+      ],
+      "you": "{{card}} is at {{pct}}% of its limit, with {{left}} available."
+    },
+    "fees": {
+      "title": "Other fees",
+      "b": [
+        "A late fee, and possibly a higher rate, when a minimum is missed.",
+        "Fees for returned payments (NSF), reprinted statements and, on some cards, an inactive account.",
+        "Annual fees on some cards. Check that the rewards are worth more than the fee."
+      ],
+      "you": "Missing every minimum once would cost {{total}} in late fees across your cards."
+    },
+    "travel": {
+      "title": "Paying abroad and at home",
+      "b": [
+        "Abroad, the amount is converted to dollars and a conversion charge, often 2.5%, is added on top.",
+        "A refund of a foreign purchase can be a different amount, because exchange rates move.",
+        "At home, a merchant may add up to 2.4% for paying by credit card (not in Quebec), and must tell you before you pay."
+      ],
+      "amount": "Purchase, in dollars",
+      "fee": "Conversion charge",
+      "result": "Charge: {{fee}} · you pay {{total}}",
+      "surcharge": "A 2.4% surcharge at home would add {{fee}}."
+    },
+    "transfer": {
+      "title": "Is a balance transfer worth it?",
+      "lead": "Compares keeping the balance where it is with moving it to a promotional card, paying the same amount every month. An estimate, with interest compounded monthly.",
+      "card": "Balance from",
+      "custom": "Enter manually",
+      "balance": "Balance to move",
+      "currentApr": "Rate today",
+      "fee": "Transfer fee",
+      "promoApr": "Promo rate",
+      "promoMonths": "Promo length (months)",
+      "afterApr": "Rate after promo",
+      "payment": "Monthly payment",
+      "stay": "Keep it",
+      "move": "Transfer",
+      "cost": "{{total}} in interest and fees",
+      "time_one": "paid off in {{count}} month",
+      "time_other": "paid off in {{count}} months",
+      "never": "never paid off at this payment",
+      "saves": "The transfer saves about {{amount}}.",
+      "costs": "Keeping it is cheaper by about {{amount}}. Skip the transfer.",
+      "neither": "Raise the monthly payment: at this amount the balance never goes down.",
+      "leftover": "You'd still owe {{amount}} when the promo ends, at {{rate}}%.",
+      "cleared": "Paid off before the promo ends.",
+      "warn": "Only worth it if you stop using the old card. A missed payment can cancel the promo rate."
+    }
   }
 }
