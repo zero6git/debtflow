@@ -1,0 +1,202 @@
+{
+  "app": {
+    "language": "Langue",
+    "strategy": "Stratégie",
+    "sections": "Sections",
+    "loadingSimulator": "Chargement du simulateur…"
+  },
+  "tabs": {
+    "cards": "Cartes et budget",
+    "calendar": "Calendrier des paies",
+    "simulator": "Simulateur",
+    "checklist": "Plan d'action"
+  },
+  "strategy": {
+    "avalanche": { "label": "Avalanche", "blurb": "Les minimums d'abord, puis chaque dollar de plus à la carte au taux le plus élevé. Le moins d'intérêts au total." },
+    "snowball": { "label": "Boule de neige", "blurb": "Les minimums d'abord, puis le plus petit solde. La première victoire la plus rapide." },
+    "hybrid": { "label": "Hybride", "blurb": "Réserve l'argent des relevés qui se terminent avant votre prochaine paie, ramène les cartes sous 30 % d'utilisation, puis applique l'Avalanche." },
+    "minimum": { "label": "Minimums seulement" }
+  },
+  "sample": {
+    "travel": "Visa Voyages Récompenses",
+    "cashback": "Mastercard Remises",
+    "store": "Carte de grand magasin"
+  },
+  "hero": {
+    "sample": "Données d'exemple pour trois cartes.",
+    "startOwn": "Commencer avec mes cartes",
+    "noBalances": "Aucun solde saisi pour l'instant",
+    "debtFreeBy": "Sans dettes d'ici <accent>{{date}}</accent>",
+    "notPaidOff": "Pas remboursé d'ici 40 ans avec ce budget",
+    "totalBalance": "Solde total",
+    "interestLeft": "Intérêts restants ({{strategy}})",
+    "savedVsMin": "Économisé vs minimums seulement",
+    "minNeverFinish": "les minimums ne finissent jamais",
+    "nextPayment": "Prochain paiement",
+    "missed_one": "Ce plan prévoit encore {{count}} paiement en retard ({{fees}} de frais de retard). Consultez l'onglet Cartes et budget.",
+    "missed_many": "Ce plan prévoit encore {{count}} paiements en retard ({{fees}} de frais de retard). Consultez l'onglet Cartes et budget.",
+    "missed_other": "Ce plan prévoit encore {{count}} paiements en retard ({{fees}} de frais de retard). Consultez l'onglet Cartes et budget."
+  },
+  "footer": {
+    "disclaimer": "Estimations seulement — chaque émetteur calcule les intérêts et les minimums à sa façon. Ceci n'est pas un conseil financier. Vos données restent dans ce navigateur.",
+    "loadSample": "Charger les données d'exemple"
+  },
+  "cards": {
+    "title": "Vos cartes",
+    "summary_one": "Utilisation globale {{pct}} % · {{count}} carte",
+    "summary_many": "Utilisation globale {{pct}} % · {{count}} cartes",
+    "summary_other": "Utilisation globale {{pct}} % · {{count}} cartes",
+    "add": "Ajouter une carte",
+    "newCard": "Nouvelle carte",
+    "name": "Nom de la carte",
+    "remove": "Supprimer {{name}}",
+    "utilization": "Utilisation",
+    "ofLimit": "{{pct}} % de {{limit}}",
+    "line30": "Seuil de 30 %",
+    "balance": "Solde",
+    "limit": "Limite de crédit",
+    "apr": "Taux annuel (achats)",
+    "lateFee": "Frais de retard",
+    "closes": "Fin du relevé le",
+    "due": "Paiement dû le",
+    "minFloor": "Minimum : plancher",
+    "minPct": "Minimum : % du solde",
+    "minInterest": "Le minimum inclut les intérêts du mois",
+    "minApprox": "Min. ≈ <b>{{amount}}</b> · intérêts ≈ {{interest}}/mois",
+    "interestStops": " · fin des intérêts <g>{{date}}</g>"
+  },
+  "cash": {
+    "title": "Budget et paies",
+    "budget": "Budget mensuel pour vos dettes (toutes les cartes)",
+    "schedule": "Fréquence de paie",
+    "weekly": "Chaque semaine",
+    "biweekly": "Aux deux semaines",
+    "semimonthly": "Deux fois par mois (le 15 et le dernier jour)",
+    "monthly": "Chaque mois",
+    "nextPayday": "Prochaine paie",
+    "minimums": "Minimums ce mois-ci (est.)",
+    "leftover": "Reste pour les paiements supplémentaires",
+    "interestNow": "Intérêts par mois en ce moment"
+  },
+  "deficit": {
+    "title": "Il vous manque {{amount}} par mois pour vos minimums",
+    "intro": "Vos minimums totalisent environ {{total}}. En manquer un entraîne des frais de retard, peut déclencher un taux majoré et est signalé au bureau de crédit après 30 jours. Agissez dans cet ordre :",
+    "step1": "<b>Trouvez {{perWeek}} par semaine</b> — suspendez les abonnements, la livraison et tout prélèvement automatique que vous pouvez arrêter ce mois-ci.",
+    "step2": "<b>Appelez {{card}}</b> avant la date d'échéance et demandez un programme d'aide financière (script ci-dessous).",
+    "step2Fallback": "l'émetteur de la carte au taux le plus élevé",
+    "step3": "Si vous ne pouvez toujours pas payer tous les minimums, payez d'abord la carte aux <b>frais de retard les plus élevés</b> et appelez les autres émetteurs — ne restez pas sans nouvelles.",
+    "step4": "Consultez un conseiller en crédit sans but lucratif (Credit Counselling Canada, ou une ACEF au Québec) au sujet d'un plan de remboursement de dettes.",
+    "copy": "Copier le script",
+    "copied": "Copié",
+    "script": "Bonjour, j'appelle au sujet de mon compte {{card}}. Mes revenus ont diminué et je ne peux pas faire tous mes paiements minimums en ce moment — il me manque environ {{amount}} par mois pour l'ensemble de mes cartes. Je tiens à garder ce compte en règle. Avez-vous un programme d'aide pour les clients en difficulté financière? Plus précisément : pouvez-vous réduire mon taux d'intérêt pendant 6 à 12 mois, diminuer mon paiement minimum ou annuler les frais de retard de ce cycle? Si oui, quel effet cela a-t-il sur mon compte et sur mon dossier de crédit, et pouvez-vous m'envoyer les conditions par écrit?"
+  },
+  "calendar": {
+    "prev": "Mois précédent",
+    "next": "Mois suivant",
+    "summary_one": "{{count}} paie · {{amount}} prévus",
+    "summary_many": "{{count}} paies · {{amount}} prévus",
+    "summary_other": "{{count}} paies · {{amount}} prévus",
+    "payday": "Paie",
+    "due": "Dû {{amount}}",
+    "closes": "Fin du relevé",
+    "closesTitle": "Fin du relevé de {{card}}",
+    "listTitle": "Quoi payer, et quand",
+    "none": "Aucun paiement ce mois-ci.",
+    "noneDebtFree": "Aucun paiement ce mois-ci — vous n'avez plus de dettes.",
+    "footnote": "Chaque paie couvre d'abord les minimums dus avant la paie suivante. Les paiements sont datés du jour de paie où vous les faites — payer plus tôt, c'est moins de jours d'intérêts.",
+    "payMin": "Payez {{amount}} sur {{card}}",
+    "payMinDue": "Payez {{amount}} sur {{card}} avant le {{day}}",
+    "payMinDueFee": "Payez {{amount}} sur {{card}} avant le {{day}} pour éviter des frais de retard de {{fee}}",
+    "payExtra": "Versez {{amount}} de plus sur {{card}} — {{reason}}"
+  },
+  "reason": {
+    "highestApr": "taux le plus élevé ({{apr}} %)",
+    "smallestBalance": "plus petit solde",
+    "utilization": "ramener l'utilisation sous 30 %",
+    "target": "cible de la stratégie"
+  },
+  "sim": {
+    "title": "Et si j'ajoutais un montant chaque mois?",
+    "sub": "En plus de votre budget de {{budget}}, avec la stratégie {{strategy}}.",
+    "perMonth": "/mois",
+    "sliderLabel": "Montant supplémentaire par mois",
+    "debtFree": "Date sans dettes",
+    "over40": "Plus de 40 ans",
+    "faster_one": "{{count}} mois plus tôt",
+    "faster_many": "{{count}} mois plus tôt",
+    "faster_other": "{{count}} mois plus tôt",
+    "same": "identique sans supplément",
+    "moveSlider": "déplacez le curseur",
+    "saved": "Intérêts économisés",
+    "savedNote": "{{left}} à payer au lieu de {{base}}",
+    "months": "Mois pour arriver à zéro",
+    "feesProjected": "{{fees}} de frais de retard prévus",
+    "noFees": "aucuns frais de retard prévus",
+    "burndown": "Diminution de la dette",
+    "seriesPlan": "Avec +{{amount}}/mois",
+    "seriesBase": "Sans supplément",
+    "seriesMin": "Minimums seulement",
+    "stopsTitle": "Quand chaque carte cesse de générer des intérêts",
+    "stopsSub": "Le jour où son solde atteint {{zero}}. Payez le relevé suivant en entier pour retrouver le délai de grâce.",
+    "notWithin": "pas d'ici 40 ans",
+    "compareTitle": "Intérêts totaux par stratégie",
+    "compareSub": "Même budget; l'option minimums seulement n'utilise pas l'argent supplémentaire.",
+    "compareSubExtra": "Même budget + {{extra}}; l'option minimums seulement n'utilise pas l'argent supplémentaire.",
+    "years40": "40 ans et +"
+  },
+  "checklist": {
+    "title": "Plan d'action",
+    "progress": "{{done}} sur {{total}} faits",
+    "empty": "Ajoutez une carte avec un solde pour obtenir votre plan d'action.",
+    "group": { "urgent": "À faire maintenant", "do": "Cette semaine", "later": "Étapes et suivi" },
+    "hardship": {
+      "title": "Appelez {{card}} au sujet d'un programme d'aide financière",
+      "detail": "Il manque {{amount}} par mois à votre budget pour couvrir les minimums. Commencez par la carte au taux le plus élevé; le script se trouve dans l'onglet Cartes et budget."
+    },
+    "late": {
+      "title_one": "Corrigez le plan : {{count}} paiement en retard prévu",
+      "title_many": "Corrigez le plan : {{count}} paiements en retard prévus",
+      "title_other": "Corrigez le plan : {{count}} paiements en retard prévus",
+      "detail": "Le premier le {{date}}. Augmentez le budget, passez à la stratégie Hybride ou déplacez une date d'échéance."
+    },
+    "autopay": {
+      "title_one": "Activez le paiement automatique du minimum sur votre carte",
+      "title_many": "Activez le paiement automatique du minimum sur vos {{count}} cartes",
+      "title_other": "Activez le paiement automatique du minimum sur vos {{count}} cartes",
+      "detail": "Un filet de sécurité seulement — continuez de faire les paiements prévus les jours de paie. Un seul paiement manqué peut entraîner des frais, un taux majoré et une mention à votre dossier de crédit."
+    },
+    "freeze": {
+      "title": "Cessez d'utiliser {{card}} jusqu'à son remboursement",
+      "detail": "Tant que vous avez un solde, chaque nouvel achat génère des intérêts dès le jour même. Retirez la carte de vos portefeuilles et des sites où elle est enregistrée."
+    },
+    "extra": {
+      "title": "Mettez chaque dollar disponible sur {{card}}",
+      "detail": "C'est la cible actuelle de votre stratégie {{strategy}}. Quand son solde atteint {{zero}}, reportez tout son paiement sur la carte suivante."
+    },
+    "apr": {
+      "title": "Demandez à {{card}} de baisser votre taux de {{apr}} %",
+      "detail": "Même 5 points de moins vous feraient économiser environ {{amount}} par année au solde actuel. Mentionnez votre historique de paiements et les offres de la concurrence."
+    },
+    "move": {
+      "title": "Demandez à {{card}} de déplacer votre date d'échéance",
+      "titleTo": "Demandez à {{card}} de déplacer votre date d'échéance au {{day}}",
+      "detail": "Elle tombe le jour de la paie ou le lendemain : aucune marge si un dépôt est retardé. La plupart des émetteurs la changent sur demande."
+    },
+    "util": {
+      "title": "Ramenez {{card}} sous 30 % d'utilisation",
+      "detail": "Remboursez {{amount}} pour atteindre {{target}}. Ne fermez pas les cartes remboursées — votre utilisation globale augmenterait."
+    },
+    "transfer": {
+      "title": "Évaluez un transfert de solde pour votre dette au taux le plus élevé",
+      "detail": "Le solde de {{card}} vous coûte environ {{amount}} par mois. Comparez avec les frais de transfert (souvent 1 à 3 %) et la durée de la promotion — seulement si vous n'utilisez plus l'ancienne carte."
+    },
+    "paid": {
+      "title": "{{date}} : {{card}} remboursée",
+      "detail": "Payez aussi le relevé suivant en entier; le délai de grâce revient habituellement après un ou deux cycles payés en totalité."
+    },
+    "review": {
+      "title": "Mettez vos soldes à jour à chaque fin de relevé",
+      "detail": "Le plan suppose qu'aucun nouvel achat n'est fait. Mettez-le à jour chaque mois pour que les dates restent exactes."
+    }
+  }
+}

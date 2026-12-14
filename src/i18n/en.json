@@ -1,0 +1,196 @@
+{
+  "app": {
+    "language": "Language",
+    "strategy": "Strategy",
+    "sections": "Sections",
+    "loadingSimulator": "Loading the simulator…"
+  },
+  "tabs": {
+    "cards": "Cards & budget",
+    "calendar": "Payday calendar",
+    "simulator": "Simulator",
+    "checklist": "Checklist"
+  },
+  "strategy": {
+    "avalanche": { "label": "Avalanche", "blurb": "Minimums first, then every extra dollar to the highest APR. Lowest total interest." },
+    "snowball": { "label": "Snowball", "blurb": "Minimums first, then the smallest balance. Fastest first win." },
+    "hybrid": { "label": "Smart Hybrid", "blurb": "Holds cash for statements closing before your next paycheque, gets cards under 30% utilization, then Avalanche." },
+    "minimum": { "label": "Minimums only" }
+  },
+  "sample": {
+    "travel": "Travel Rewards Visa",
+    "cashback": "Cash Back Mastercard",
+    "store": "Department Store Card"
+  },
+  "hero": {
+    "sample": "Showing sample data for three cards.",
+    "startOwn": "Start with my own cards",
+    "noBalances": "No balances entered yet",
+    "debtFreeBy": "Debt-free by <accent>{{date}}</accent>",
+    "notPaidOff": "Not paid off within 40 years at this budget",
+    "totalBalance": "Total balance",
+    "interestLeft": "Interest still to pay ({{strategy}})",
+    "savedVsMin": "Saved vs. minimums only",
+    "minNeverFinish": "minimums never finish",
+    "nextPayment": "Next payment",
+    "missed_one": "This plan still misses {{count}} payment ({{fees}} in late fees). See the Cards tab.",
+    "missed_other": "This plan still misses {{count}} payments ({{fees}} in late fees). See the Cards tab."
+  },
+  "footer": {
+    "disclaimer": "Estimates only — issuers differ in how they compute interest and minimums. Not financial advice. Data stays in this browser.",
+    "loadSample": "Load sample data"
+  },
+  "cards": {
+    "title": "Your cards",
+    "summary_one": "Overall utilization {{pct}}% · {{count}} card",
+    "summary_other": "Overall utilization {{pct}}% · {{count}} cards",
+    "add": "Add card",
+    "newCard": "New card",
+    "name": "Card name",
+    "remove": "Remove {{name}}",
+    "utilization": "Utilization",
+    "ofLimit": "{{pct}}% of {{limit}}",
+    "line30": "30% line",
+    "balance": "Balance",
+    "limit": "Credit limit",
+    "apr": "Purchase APR",
+    "lateFee": "Late fee",
+    "closes": "Statement closes on",
+    "due": "Payment due on",
+    "minFloor": "Minimum: floor",
+    "minPct": "Minimum: % of balance",
+    "minInterest": "Minimum adds the month's interest",
+    "minApprox": "Min ≈ <b>{{amount}}</b> · interest ≈ {{interest}}/mo",
+    "interestStops": " · interest stops <g>{{date}}</g>"
+  },
+  "cash": {
+    "title": "Cash flow",
+    "budget": "Monthly debt budget (all cards)",
+    "schedule": "Paycheque schedule",
+    "weekly": "Weekly",
+    "biweekly": "Every two weeks",
+    "semimonthly": "Twice a month (15th & last day)",
+    "monthly": "Monthly",
+    "nextPayday": "Next payday",
+    "minimums": "Minimums this month (est.)",
+    "leftover": "Left for extra payments",
+    "interestNow": "Interest per month right now"
+  },
+  "deficit": {
+    "title": "You're {{amount}} a month short of your minimums",
+    "intro": "Minimums add up to about {{total}}. Missing one costs a late fee, can trigger a penalty APR, and gets reported after 30 days. Triage in this order:",
+    "step1": "<b>Find {{perWeek}} a week</b> — pause subscriptions, delivery and anything on autopay you can stop this month.",
+    "step2": "<b>Call {{card}}</b> before the due date and ask for a hardship program (script below).",
+    "step2Fallback": "your highest-APR issuer",
+    "step3": "If you still can't cover every minimum, pay the card with the <b>highest late fee first</b> and call the others — don't go silent.",
+    "step4": "Talk to a non-profit credit counsellor (Credit Counselling Canada lists member agencies) about a debt management plan.",
+    "copy": "Copy script",
+    "copied": "Copied",
+    "script": "Hi, I'm calling about my {{card}} account. My income has dropped and I can't cover my full minimum payments right now — I'm short about {{amount}} a month across my cards. I want to keep this account in good standing. Do you have a hardship or payment-assistance program? Specifically: can you lower my interest rate for 6–12 months, reduce my minimum payment, or waive this cycle's late fee? If so, what does it do to my account and my credit report, and can you send the terms in writing?"
+  },
+  "calendar": {
+    "prev": "Previous month",
+    "next": "Next month",
+    "summary_one": "{{count}} payday · {{amount}} planned",
+    "summary_other": "{{count}} paydays · {{amount}} planned",
+    "payday": "Payday",
+    "due": "Due {{amount}}",
+    "closes": "Statement closes",
+    "closesTitle": "{{card}} statement closes",
+    "listTitle": "What to pay, and when",
+    "none": "No payments this month.",
+    "noneDebtFree": "No payments this month — you are debt-free.",
+    "footnote": "Paydays fund the minimums due before the next paycheque first. Payments are dated on the payday they're made — earlier payments mean fewer days of interest.",
+    "payMin": "Pay {{amount}} toward {{card}}",
+    "payMinDue": "Pay {{amount}} toward {{card}} before the {{day}}",
+    "payMinDueFee": "Pay {{amount}} toward {{card}} before the {{day}} to prevent a {{fee}} late fee",
+    "payExtra": "Send an extra {{amount}} to {{card}} — {{reason}}"
+  },
+  "reason": {
+    "highestApr": "highest APR ({{apr}}%)",
+    "smallestBalance": "smallest balance",
+    "utilization": "bring utilization under 30%",
+    "target": "strategy target"
+  },
+  "sim": {
+    "title": "What if I add more each month?",
+    "sub": "On top of your {{budget}} budget, using {{strategy}}.",
+    "perMonth": "/month",
+    "sliderLabel": "Extra per month",
+    "debtFree": "Debt-free date",
+    "over40": "Over 40 years",
+    "faster_one": "{{count}} month faster",
+    "faster_other": "{{count}} months faster",
+    "same": "same as without extra",
+    "moveSlider": "move the slider",
+    "saved": "Interest saved",
+    "savedNote": "{{left}} left to pay vs {{base}}",
+    "months": "Months to zero",
+    "feesProjected": "{{fees}} in late fees projected",
+    "noFees": "no late fees projected",
+    "burndown": "Debt burndown",
+    "seriesPlan": "With +{{amount}}/mo",
+    "seriesBase": "No extra",
+    "seriesMin": "Minimums only",
+    "stopsTitle": "When each card stops charging interest",
+    "stopsSub": "The day it hits {{zero}}. Pay the next statement in full to get the grace period back.",
+    "notWithin": "not within 40 years",
+    "compareTitle": "Total interest by strategy",
+    "compareSub": "Same budget; minimums-only leaves the extra cash unused.",
+    "compareSubExtra": "Same budget + {{extra}}; minimums-only leaves the extra cash unused.",
+    "years40": "40+ yrs"
+  },
+  "checklist": {
+    "title": "Recovery checklist",
+    "progress": "{{done}} of {{total}} done",
+    "empty": "Add a card with a balance to get your checklist.",
+    "group": { "urgent": "Do now", "do": "This week", "later": "Milestones & upkeep" },
+    "hardship": {
+      "title": "Call {{card}} about a hardship program",
+      "detail": "Your budget is {{amount}}/month short of the minimums. Start with the highest-APR card; the script is on the Cards tab."
+    },
+    "late": {
+      "title_one": "Fix the plan: {{count}} late payment projected",
+      "title_other": "Fix the plan: {{count}} late payments projected",
+      "detail": "First one on {{date}}. Raise the budget, switch to Smart Hybrid, or move a due date."
+    },
+    "autopay": {
+      "title_one": "Set up autopay for the minimum due on your card",
+      "title_other": "Set up autopay for the minimum due on all {{count}} cards",
+      "detail": "A safety net only — keep paying the planned amounts on paydays. One missed payment can cost a fee, a penalty APR and a credit-report mark."
+    },
+    "freeze": {
+      "title": "Freeze spending on {{card}} until it's paid off",
+      "detail": "Every new purchase starts accruing interest the same day while you carry a balance. Remove it from wallets and saved-card checkouts."
+    },
+    "extra": {
+      "title": "Point every spare dollar at {{card}}",
+      "detail": "It's your current {{strategy}} target. When it hits {{zero}}, roll its whole payment into the next card."
+    },
+    "apr": {
+      "title": "Ask {{card}} to lower your {{apr}}% APR",
+      "detail": "Even 5 points less saves about {{amount}} a year at today's balance. Mention your payment history and competing offers."
+    },
+    "move": {
+      "title": "Ask {{card}} to move its due date",
+      "titleTo": "Ask {{card}} to move its due date to the {{day}}",
+      "detail": "It lands on payday or the day after, so there is no cushion for a delayed deposit. Most issuers will change it on request."
+    },
+    "util": {
+      "title": "Get {{card}} under 30% utilization",
+      "detail": "Pay it down by {{amount}} to reach {{target}}. Don't close paid-off cards — that raises overall utilization."
+    },
+    "transfer": {
+      "title": "Price a balance transfer for your highest-APR debt",
+      "detail": "Carrying {{card}} costs about {{amount}}/month. Compare that against a transfer fee (often 1–3%) and the promo length — only if you won't spend on the old card."
+    },
+    "paid": {
+      "title": "{{date}}: {{card}} paid off",
+      "detail": "Pay the next statement in full too; the grace period usually returns after one or two full-pay cycles."
+    },
+    "review": {
+      "title": "Re-enter balances after each statement closes",
+      "detail": "The plan assumes no new purchases. Update it monthly so the dates stay true."
+    }
+  }
+}
