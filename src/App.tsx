@@ -174,6 +174,10 @@ export default function App() {
             </button>
           )}
         </div>
+        <p className="mt-3">
+          <Trans i18nKey="footer.poweredBy"
+            components={{ a: <a href="https://www.zero-6.com" target="_blank" rel="noreferrer" className="font-semibold text-slate-700 underline-offset-2 hover:underline dark:text-slate-300" /> }} />
+        </p>
       </footer>
     </div>
   );

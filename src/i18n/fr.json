@@ -52,7 +52,8 @@
   },
   "footer": {
     "disclaimer": "Estimations seulement — chaque émetteur calcule les intérêts et les minimums à sa façon. Ceci n'est pas un conseil financier. Vos données restent dans ce navigateur.",
-    "loadSample": "Charger les données d'exemple"
+    "loadSample": "Charger les données d'exemple",
+    "poweredBy": "Propulsé par <a>Zero6 Technology Inc.</a>"
   },
   "cards": {
     "title": "Vos cartes",

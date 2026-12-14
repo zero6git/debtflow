@@ -51,7 +51,8 @@
   },
   "footer": {
     "disclaimer": "Estimates only — issuers differ in how they compute interest and minimums. Not financial advice. Data stays in this browser.",
-    "loadSample": "Load sample data"
+    "loadSample": "Load sample data",
+    "poweredBy": "Powered by <a>Zero6 Technology Inc.</a>"
   },
   "cards": {
     "title": "Your cards",
