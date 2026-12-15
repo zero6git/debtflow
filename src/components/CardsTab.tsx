@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Trans } from 'react-i18next';
-import { AlertTriangle, Copy, Plus, Trash2 } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CalendarClock, Copy, Plus, Trash2 } from 'lucide-react';
 import type { CreditCard, PayFrequency, Profile, SimResult } from '../types';
 import { blankCard } from '../sample';
 import { estimateMinimum, monthlyInterestCost, utilBand, utilization } from '../engine/interest';
 import { deficitCheck, hardshipScript } from '../engine/plan';
 import { useLoc } from '../i18n';
+import { diffDays, nextAfter, todayISO, parseISO, dayInMonth } from '../engine/dates';
 
-interface Props { profile: Profile; update: (fn: (p: Profile) => Profile) => void; plan: SimResult }
+interface Props { profile: Profile; update: (fn: (p: Profile) => Profile) => void; plan: SimResult; goCalendar: () => void }
 const FREQS: PayFrequency[] = ['weekly', 'biweekly', 'semimonthly', 'monthly'];
 
-export function CardsTab({ profile, update, plan }: Props) {
+export function CardsTab({ profile, update, plan, goCalendar }: Props) {
   const { t, f } = useLoc();
   const { cards, cashFlow } = profile;
-  const def = deficitCheck(cards, cashFlow);
+  const extra = profile.extraMonthly;
+  const def = deficitCheck(cards, cashFlow, extra);
   const setCard = (id: string, patch: Partial<CreditCard>) =>
     update((p) => ({ ...p, cards: p.cards.map((c) => (c.id === id ? { ...c, ...patch } : c)) }));
   const setCash = (patch: Partial<Profile['cashFlow']>) => update((p) => ({ ...p, cashFlow: { ...p.cashFlow, ...patch } }));
@@ -23,6 +25,16 @@ export function CardsTab({ profile, update, plan }: Props) {
   return (
     <div className="space-y-6">
       {def.shortfall > 0 && <DeficitBanner cards={cards} shortfall={def.shortfall} perWeek={def.perWeek} total={def.totalMinimums} />}
+      {def.shortfall === 0 && plan.lateEvents.length > 0 && (
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+          <CalendarClock className="mt-0.5 shrink-0 text-amber-600" size={20} />
+          <div className="text-sm">
+            <p className="font-semibold">{t('cards.timing', { count: plan.lateEvents.length, fees: f.money(plan.lateFees) })}</p>
+            <p className="mt-1">{t('cards.timingFix')}</p>
+            <button className="mt-1 inline-flex min-h-11 items-center gap-1 font-semibold underline" onClick={goCalendar}>{t('cards.seeCalendar')}<ArrowRight size={14} /></button>
+          </div>
+        </div>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-4">
@@ -33,8 +45,8 @@ export function CardsTab({ profile, update, plan }: Props) {
             </div>
             <button className="btn" onClick={() => update((p) => ({ ...p, cards: [...p.cards, blankCard()] }))}><Plus size={16} />{t('cards.add')}</button>
           </div>
-          {cards.map((c) => (
-            <CardEditor key={c.id} card={c} payoff={plan.payoffDates[c.id]} onChange={(patch) => setCard(c.id, patch)}
+          {cards.map((c, i) => (
+            <CardEditor key={c.id} card={c} index={i} payoff={plan.payoffDates[c.id]} onChange={(patch) => setCard(c.id, patch)}
               onRemove={() => update((p) => ({ ...p, cards: p.cards.filter((x) => x.id !== c.id) }))} />
           ))}
         </div>
@@ -56,8 +68,10 @@ export function CardsTab({ profile, update, plan }: Props) {
               </Field>
             </div>
             <dl className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm dark:border-slate-800">
+              {extra > 0 && <Row k={t('cash.extra')} v={`+${f.money(extra)}`} />}
+              {extra > 0 && <Row k={t('cash.total')} v={f.money(def.budget)} />}
               <Row k={t('cash.minimums')} v={f.money(def.totalMinimums, true)} />
-              <Row k={t('cash.leftover')} v={f.money(Math.max(0, cashFlow.monthlyBudget - def.totalMinimums), true)} strong={def.shortfall === 0} />
+              <Row k={t('cash.leftover')} v={f.money(Math.max(0, def.budget - def.totalMinimums), true)} strong={def.shortfall === 0} />
               <Row k={t('cash.interestNow')} v={f.money(cards.reduce((a, c) => a + monthlyInterestCost(c), 0), true)} />
             </dl>
           </div>
@@ -67,7 +81,14 @@ export function CardsTab({ profile, update, plan }: Props) {
   );
 }
 
-function CardEditor({ card, payoff, onChange, onRemove }: { card: CreditCard; payoff: string | null | undefined; onChange: (p: Partial<CreditCard>) => void; onRemove: () => void }) {
+/** Days from a statement closing to its due date (checked on this month's close). */
+const dueGap = (c: CreditCard) => {
+  const t0 = parseISO(todayISO());
+  const close = dayInMonth(t0.getFullYear(), t0.getMonth(), c.closingDay);
+  return diffDays(close, nextAfter(close, c.dueDay));
+};
+
+function CardEditor({ card, index, payoff, onChange, onRemove }: { card: CreditCard; index: number; payoff: string | null | undefined; onChange: (p: Partial<CreditCard>) => void; onRemove: () => void }) {
   const { t, f } = useLoc();
   const u = utilization(card.balance, card.limit);
   const band = utilBand(u);
@@ -83,7 +104,9 @@ function CardEditor({ card, payoff, onChange, onRemove }: { card: CreditCard; pa
   return (
     <div className="panel">
       <div className="flex items-start gap-3">
-        <input aria-label={t('cards.name')} className="input h-11 flex-1 font-semibold" value={card.name} onChange={(e) => onChange({ name: e.target.value })} />
+        <input aria-label={t('cards.name')} className="input h-11 flex-1 font-semibold" value={card.name} onChange={(e) => onChange({ name: e.target.value })}
+          placeholder={t('cards.unnamed', { n: index + 1 })}
+          onBlur={(e) => { if (!e.target.value.trim()) onChange({ name: t('cards.unnamed', { n: index + 1 }) }); }} />
         {armed ? (
           <button className="btn-ghost border-amber-400 px-3 text-amber-800 dark:text-amber-300" onClick={onRemove} onBlur={() => setArmed(false)} autoFocus>
             <Trash2 size={16} />{t('confirm.remove')}
@@ -96,7 +119,9 @@ function CardEditor({ card, payoff, onChange, onRemove }: { card: CreditCard; pa
       <div className="mt-3">
         <div className="flex justify-between gap-2 text-xs">
           <span className="muted">{t('cards.utilization')}</span>
-          <span className="font-semibold tabular-nums">{t('cards.ofLimit', { pct: Math.round(u * 100), limit: f.money(card.limit) })}</span>
+          {card.limit > 0
+            ? <span className="font-semibold tabular-nums">{t('cards.ofLimit', { pct: Math.round(u * 100), limit: f.money(card.limit) })}</span>
+            : card.balance > 0 && <span className="font-semibold text-amber-700 dark:text-amber-400">{t('cards.noLimit')}</span>}
         </div>
         <div className="relative mt-1 h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
           <div className={`h-full rounded-full ${color}`} style={{ width: `${Math.min(100, u * 100)}%` }} />
@@ -114,6 +139,11 @@ function CardEditor({ card, payoff, onChange, onRemove }: { card: CreditCard; pa
         <Field label={t('cards.minFloor')}><Num value={rule.floor} onChange={(v) => onChange({ minRule: { ...rule, floor: v } })} unit="$" /></Field>
         <Field label={t('cards.minPct')}><Num value={rule.percentOfBalance} onChange={(v) => onChange({ minRule: { ...rule, percentOfBalance: v } })} unit="%" step={0.5} max={100} /></Field>
       </div>
+      {dueGap(card) < 21 && (
+        <p className="mt-3 flex items-start gap-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+          <AlertTriangle size={16} className="mt-0.5 shrink-0" />{t('cards.dueGap', { days: dueGap(card) })}
+        </p>
+      )}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
         <label className="flex min-h-11 cursor-pointer items-center gap-2">
           <input type="checkbox" className="h-5 w-5 accent-emerald-600" checked={rule.includeInterest} onChange={(e) => onChange({ minRule: { ...rule, includeInterest: e.target.checked } })} />
@@ -136,7 +166,8 @@ function DeficitBanner({ cards, shortfall, perWeek, total }: { cards: CreditCard
   const L = useLoc();
   const { t, f } = L;
   const [copied, setCopied] = useState(false);
-  const hi = [...cards].sort((a, b) => b.apr - a.apr)[0];
+  // the highest-rate card that still has a balance: no point calling about a paid-off one
+  const hi = cards.filter((c) => c.balance > 0).sort((a, b) => b.apr - a.apr)[0];
   const script = hi ? hardshipScript(hi, shortfall, L) : '';
   const copy = async () => {
     try { await navigator.clipboard.writeText(script); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { setCopied(false); }

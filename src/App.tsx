@@ -134,7 +134,8 @@ export default function App() {
           </div>
           {plan.lateFees > 0 && (
             <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">
-              {t('hero.missed', { count: plan.lateEvents.length, fees: f.money(plan.lateFees) })}
+              {t('hero.missed', { count: plan.lateEvents.length, fees: f.money(plan.lateFees) })}{' '}
+              <button className="font-semibold underline" onClick={() => go('calendar')}>{t('cards.seeCalendar')}</button>
             </p>
           )}
         </div>
@@ -149,7 +150,7 @@ export default function App() {
       </section>
 
       <main className="mx-auto max-w-6xl px-4 py-6">
-        {tab === 'cards' && <CardsTab profile={profile} update={update} plan={plan} />}
+        {tab === 'cards' && <CardsTab profile={profile} update={update} plan={plan} goCalendar={() => go('calendar')} />}
         {tab === 'calendar' && <CalendarTab profile={profile} plan={plan} today={today} />}
         {tab === 'simulator' && (
           <Suspense fallback={<p className="muted">{t('app.loadingSimulator')}</p>}>

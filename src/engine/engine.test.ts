@@ -81,4 +81,11 @@ describe('simulation', () => {
     expect(r.avalanche.totalInterest).toBeLessThan(r.hybrid.totalInterest);
     expect(cost(r.hybrid)).toBeLessThan(cost(r.avalanche)); // why the simulator now ranks by interest + fees
   });
+  it('deficit check counts the simulator extra', async () => {
+    const { deficitCheck } = await import('./plan');
+    const cards = [card({ balance: 5000, limit: 6000 })];
+    const cf2 = { ...cf, monthlyBudget: 100 };
+    expect(deficitCheck(cards, cf2).shortfall).toBeGreaterThan(0);
+    expect(deficitCheck(cards, cf2, 200).shortfall).toBe(0);
+  });
 });

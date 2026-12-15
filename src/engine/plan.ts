@@ -7,10 +7,12 @@ import { estimateMinimum, monthlyInterestCost, round2, utilization } from './int
 
 // ---------- Deficit ----------
 export interface Deficit { totalMinimums: number; budget: number; shortfall: number; perWeek: number }
-export function deficitCheck(cards: CreditCard[], cf: CashFlow): Deficit {
+/** `extra` is the Simulator's monthly extra: the plan spends budget + extra, so the check must too. */
+export function deficitCheck(cards: CreditCard[], cf: CashFlow, extra = 0): Deficit {
   const totalMinimums = round2(cards.reduce((a, c) => a + estimateMinimum(c), 0));
-  const shortfall = round2(Math.max(0, totalMinimums - cf.monthlyBudget));
-  return { totalMinimums, budget: cf.monthlyBudget, shortfall, perWeek: round2((shortfall * 12) / 52) };
+  const budget = cf.monthlyBudget + extra;
+  const shortfall = round2(Math.max(0, totalMinimums - budget));
+  return { totalMinimums, budget, shortfall, perWeek: round2((shortfall * 12) / 52) };
 }
 
 export const hardshipScript = (card: CreditCard, shortfall: number, L: Loc) =>
@@ -142,7 +144,7 @@ export function buildChecklist(p: Profile, sim: SimResult, today: string, L: Loc
   const items: CheckItem[] = [];
   const add = (id: string, tone: CheckItem['tone'], key: string, params: Record<string, unknown> = {}, titleKey = 'title') =>
     items.push({ id, tone, title: t(`checklist.${key}.${titleKey}`, params), detail: t(`checklist.${key}.detail`, params) });
-  const def = deficitCheck(p.cards, p.cashFlow);
+  const def = deficitCheck(p.cards, p.cashFlow, p.extraMonthly);
   const byApr = [...cards].sort((a, b) => b.apr - a.apr);
   const firstExtra = sim.payments.find((x) => x.kind === 'extra');
   const target = cards.find((c) => c.id === firstExtra?.cardId) ?? byApr[0];

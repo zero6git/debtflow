@@ -45,9 +45,9 @@
     "savedVsMin": "Économisé vs minimums seulement",
     "minNeverFinish": "les minimums ne finissent jamais",
     "nextPayment": "Prochain paiement",
-    "missed_one": "Ce plan prévoit encore {{count}} paiement en retard ({{fees}} de frais de retard). Consultez l'onglet Cartes et budget.",
-    "missed_many": "Ce plan prévoit encore {{count}} paiements en retard ({{fees}} de frais de retard). Consultez l'onglet Cartes et budget.",
-    "missed_other": "Ce plan prévoit encore {{count}} paiements en retard ({{fees}} de frais de retard). Consultez l'onglet Cartes et budget.",
+    "missed_one": "Ce plan prévoit encore {{count}} paiement en retard ({{fees}} de frais de retard).",
+    "missed_many": "Ce plan prévoit encore {{count}} paiements en retard ({{fees}} de frais de retard).",
+    "missed_other": "Ce plan prévoit encore {{count}} paiements en retard ({{fees}} de frais de retard).",
     "howTo": "Nouveau? Voyez comment ça marche"
   },
   "footer": {
@@ -77,7 +77,15 @@
     "minPct": "Minimum : % du solde",
     "minInterest": "Le minimum inclut les intérêts du mois",
     "minApprox": "Min. ≈ <b>{{amount}}</b> · intérêts ≈ {{interest}}/mois",
-    "interestStops": " · fin des intérêts <g>{{date}}</g>"
+    "interestStops": " · fin des intérêts <g>{{date}}</g>",
+    "noLimit": "Entrez la limite de crédit pour voir l'utilisation.",
+    "dueGap": "Paiement dû seulement {{days}} jours après la fin du relevé. Les émetteurs fédéraux accordent au moins 21 jours : vérifiez que vous n'avez pas inversé les deux dates.",
+    "timing_one": "Votre budget couvre les minimums, mais {{count}} paiement est dû avant la paie qui le finance ({{fees}} de frais de retard).",
+    "timing_many": "Votre budget couvre les minimums, mais {{count}} paiements sont dus avant la paie qui les finance ({{fees}} de frais de retard).",
+    "timing_other": "Votre budget couvre les minimums, mais {{count}} paiements sont dus avant la paie qui les finance ({{fees}} de frais de retard).",
+    "timingFix": "Demandez à l'émetteur de déplacer l'échéance quelques jours après une paie, ou mettez de l'argent de côté avant l'échéance.",
+    "seeCalendar": "Les voir dans le calendrier",
+    "unnamed": "Carte {{n}}"
   },
   "cash": {
     "title": "Budget et paies",
@@ -90,7 +98,9 @@
     "nextPayday": "Prochaine paie",
     "minimums": "Minimums ce mois-ci (est.)",
     "leftover": "Reste pour les paiements supplémentaires",
-    "interestNow": "Intérêts par mois en ce moment"
+    "interestNow": "Intérêts par mois en ce moment",
+    "extra": "Supplément du Simulateur",
+    "total": "Total pour vos cartes"
   },
   "deficit": {
     "title": "Il vous manque {{amount}} par mois pour vos minimums",

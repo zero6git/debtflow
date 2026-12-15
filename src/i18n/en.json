@@ -45,8 +45,8 @@
     "savedVsMin": "Saved vs. minimums only",
     "minNeverFinish": "minimums never finish",
     "nextPayment": "Next payment",
-    "missed_one": "This plan still misses {{count}} payment ({{fees}} in late fees). See the Cards tab.",
-    "missed_other": "This plan still misses {{count}} payments ({{fees}} in late fees). See the Cards tab.",
+    "missed_one": "This plan still misses {{count}} payment ({{fees}} in late fees).",
+    "missed_other": "This plan still misses {{count}} payments ({{fees}} in late fees).",
     "howTo": "New here? See how it works"
   },
   "footer": {
@@ -75,7 +75,14 @@
     "minPct": "Minimum: % of balance",
     "minInterest": "Minimum adds the month's interest",
     "minApprox": "Min ≈ <b>{{amount}}</b> · interest ≈ {{interest}}/mo",
-    "interestStops": " · interest stops <g>{{date}}</g>"
+    "interestStops": " · interest stops <g>{{date}}</g>",
+    "noLimit": "Enter the credit limit to see utilization.",
+    "dueGap": "Due only {{days}} days after the statement closes. Federal issuers give at least 21: check you haven't swapped the two days.",
+    "timing_one": "Your budget covers the minimums, but {{count}} payment falls due before the paycheque that pays it ({{fees}} in late fees).",
+    "timing_other": "Your budget covers the minimums, but {{count}} payments fall due before the paycheque that pays them ({{fees}} in late fees).",
+    "timingFix": "Ask the issuer to move the due date to a few days after a payday, or set cash aside before the due date.",
+    "seeCalendar": "See them in the calendar",
+    "unnamed": "Card {{n}}"
   },
   "cash": {
     "title": "Cash flow",
@@ -88,7 +95,9 @@
     "nextPayday": "Next payday",
     "minimums": "Minimums this month (est.)",
     "leftover": "Left for extra payments",
-    "interestNow": "Interest per month right now"
+    "interestNow": "Interest per month right now",
+    "extra": "Extra from the Simulator",
+    "total": "Total for your cards"
   },
   "deficit": {
     "title": "You're {{amount}} a month short of your minimums",

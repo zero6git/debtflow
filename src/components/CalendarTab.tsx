@@ -5,7 +5,7 @@ import { buildMonth } from '../engine/plan';
 import { parseISO } from '../engine/dates';
 import { useLoc } from '../i18n';
 
-const PALETTE = ['bg-sky-500', 'bg-violet-500', 'bg-teal-500', 'bg-orange-400', 'bg-pink-500', 'bg-lime-500'];
+const PALETTE = ['bg-sky-500', 'bg-violet-500', 'bg-teal-500', 'bg-orange-400', 'bg-pink-500', 'bg-lime-500', 'bg-indigo-600', 'bg-rose-700', 'bg-cyan-800', 'bg-yellow-500'];
 
 export function CalendarTab({ profile, plan, today }: { profile: Profile; plan: SimResult; today: string }) {
   const L = useLoc();

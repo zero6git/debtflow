@@ -34,7 +34,7 @@ function normalize(raw: unknown): Profile | null {
   const d = sampleProfile();
   const cards: CreditCard[] = r.cards.filter((c) => c && typeof c === 'object').map((c, i) => ({
     id: typeof c.id === 'string' && c.id ? c.id : `card${i}`,
-    name: typeof c.name === 'string' ? c.name : `Card ${i + 1}`,
+    name: typeof c.name === 'string' && c.name.trim() ? c.name : `Card ${i + 1}`,
     balance: num(c.balance, 0), limit: num(c.limit, 0), apr: num(c.apr, 0, 0, 100),
     closingDay: Math.round(num(c.closingDay, 1, 1, 31)), dueDay: Math.round(num(c.dueDay, 22, 1, 31)),
     lateFee: num(c.lateFee, 0),
