@@ -19,7 +19,8 @@ function makeFormat(lng: Lang) {
   const cur = (digits: number) =>
     new Intl.NumberFormat(loc, { style: 'currency', currency: 'CAD', currencyDisplay: 'narrowSymbol', minimumFractionDigits: digits, maximumFractionDigits: digits });
   const cur0 = cur(0), cur2 = cur(2);
-  const compact = new Intl.NumberFormat(loc, { style: 'currency', currency: 'CAD', currencyDisplay: 'narrowSymbol', notation: 'compact', maximumFractionDigits: 0 });
+  // one decimal so axis ticks like 10,500 read "$10.5K", not a rounded "$11K"
+  const compact = new Intl.NumberFormat(loc, { style: 'currency', currency: 'CAD', currencyDisplay: 'narrowSymbol', notation: 'compact', maximumFractionDigits: 1 });
   const date = (iso: string, opts: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', year: 'numeric' }) =>
     parseISO(iso).toLocaleDateString(loc, opts);
   const weekdayFmt = new Intl.DateTimeFormat(loc, { weekday: 'short' });

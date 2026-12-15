@@ -7,6 +7,7 @@ import { loadProfile, saveProfile } from './storage';
 import { SAMPLE_NAMES, blankCard, sampleProfile } from './sample';
 import { runAll, simulate } from './engine/simulate';
 import { todayISO } from './engine/dates';
+import { planCost } from './engine/interest';
 import { setLanguage, useLoc } from './i18n';
 import { LANGS, type Lang } from './i18n/format';
 import { CardsTab } from './components/CardsTab';
@@ -125,7 +126,8 @@ export default function App() {
           <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
             <Stat label={t('hero.totalBalance')} value={f.money(totalDebt)} />
             <Stat label={t('hero.interestLeft', { strategy: t(`strategy.${profile.strategy}.label`) })} value={f.money(plan.totalInterest)} />
-            <Stat label={t('hero.savedVsMin')} value={f.money(Math.max(0, sims.minimum.totalInterest - plan.totalInterest))} accent
+            <Stat label={t('hero.savedVsMin')} accent
+              value={sims.minimum.capped || plan.capped ? '—' : f.money(Math.max(0, planCost(sims.minimum) - planCost(plan)))}
               note={sims.minimum.capped ? t('hero.minNeverFinish') : undefined} />
             <Stat label={t('hero.nextPayment')} value={next ? f.money(next.amount, true) : '—'}
               note={next && nextCard ? `${nextCard.name}, ${f.date(next.date, { month: 'short', day: 'numeric' })}` : undefined} />

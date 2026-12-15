@@ -114,7 +114,7 @@ export function simulate(cards: CreditCard[], cf: CashFlow, opts: SimOptions): S
 
   let pi = 0;
   let day = start;
-  for (; day <= end; day = addDays(day, 1)) {
+  for (; !debtFreeDate && day <= end; day = addDays(day, 1)) {
     const dom = day.getDate();
     const dim = daysInMonth(day.getFullYear(), day.getMonth());
     // 1. payday

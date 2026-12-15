@@ -66,4 +66,19 @@ describe('simulation', () => {
     const r = simulate(cards, { monthlyBudget: 60, frequency: 'monthly', nextPayday: '2027-01-12' }, { strategy: 'avalanche', extraMonthly: 0, startDate: '2027-01-10', maxYears: 0.1 });
     expect(r.lateEvents.map((e) => e.cardId)).toEqual(['lo']);
   });
+  it('nothing owed: no 40-year loop', () => {
+    const r = simulate([], cf, { strategy: 'avalanche', extraMonthly: 100, startDate: '2027-01-02' });
+    expect(r.debtFreeDate).toBe('2027-01-02');
+    expect(r.series.length).toBe(1);
+    expect(r.payments.length).toBe(0);
+  });
+  it('a tight budget can make the cheapest-interest strategy the dearest overall', () => {
+    const cards = [card({ id: 'a', balance: 6840, limit: 10000, apr: 20.99, closingDay: 3, dueDay: 28, lateFee: 29, minRule: { floor: 10, percentOfBalance: 1, includeInterest: true } }),
+      card({ id: 'b', balance: 3120, limit: 5000, apr: 26.99, closingDay: 18, dueDay: 12, lateFee: 39 }),
+      card({ id: 'c', balance: 1450, limit: 2000, apr: 22.99, closingDay: 25, dueDay: 20, lateFee: 25, minRule: { floor: 25, percentOfBalance: 3, includeInterest: false } })];
+    const r = runAll(cards, { monthlyBudget: 330, frequency: 'biweekly', nextPayday: '2026-12-18' }, '2026-12-14', 0);
+    const cost = (x: { totalInterest: number; lateFees: number }) => x.totalInterest + x.lateFees;
+    expect(r.avalanche.totalInterest).toBeLessThan(r.hybrid.totalInterest);
+    expect(cost(r.hybrid)).toBeLessThan(cost(r.avalanche)); // why the simulator now ranks by interest + fees
+  });
 });

@@ -63,5 +63,7 @@ describe('French output', () => {
     expect(f.ordinal(1)).toBe('1er');
     expect(getFormat('en').money(1234.5, true)).toBe('$1,234.50');
     expect(getFormat('en').ordinal(22)).toBe('22nd');
+    expect(getFormat('en').compactMoney(10500)).toBe('$10.5K');
+    expect(getFormat('en').compactMoney(3500)).toBe('$3.5K');
   });
 });

@@ -33,6 +33,9 @@ export const estimateMinimum = (card: CreditCard) =>
 /** Interest one month of carrying today's balance costs. */
 export const monthlyInterestCost = (card: CreditCard) => round2(card.balance * dailyPeriodicRate(card.apr) * 30.4);
 
+/** What a plan really costs: interest plus late fees. */
+export const planCost = (r: { totalInterest: number; lateFees: number }) => round2(r.totalInterest + r.lateFees);
+
 export const utilization = (balance: number, limit: number) => (limit > 0 ? balance / limit : 0);
 export type UtilBand = 'good' | 'watch' | 'high';
 export const utilBand = (u: number): UtilBand => (u < 0.3 ? 'good' : u <= 0.7 ? 'watch' : 'high');
