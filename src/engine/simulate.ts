@@ -45,6 +45,8 @@ export function simulate(cards: CreditCard[], cf: CashFlow, opts: SimOptions): S
   const series: SeriesPoint[] = [snapshot(states, start)];
   let cash = 0, totalInterest = 0, totalPaid = 0, lateFees = 0;
   let debtFreeDate: string | null = null;
+  // Snowball keeps its target until it is paid off (no switching when another balance dips below it).
+  let snowTarget: string | null = null;
 
   // interest already accrued since the last close counts toward the cost
   for (const s of states) totalInterest += s.accrued;
@@ -117,8 +119,13 @@ export function simulate(cards: CreditCard[], cf: CashFlow, opts: SimOptions): S
     const live = states.filter((s) => owed(s) > 0.005);
     const byApr = [...live].sort((a, b) => b.card.apr - a.card.apr || owed(a) - owed(b));
     if (opts.strategy === 'avalanche') for (const s of byApr) targets.push([s, Infinity, 'highestApr']);
-    if (opts.strategy === 'snowball')
-      for (const s of [...live].sort((a, b) => owed(a) - owed(b))) targets.push([s, Infinity, 'smallestBalance']);
+    if (opts.strategy === 'snowball') {
+      // smallest balance first; equal balances: higher rate first (same win, less interest)
+      const order = [...live].sort((a, b) => owed(a) - owed(b) || b.card.apr - a.card.apr);
+      const current = live.find((x) => x.card.id === snowTarget) ?? order[0];
+      snowTarget = current?.card.id ?? null;
+      for (const x of [current, ...order.filter((o) => o !== current)]) if (x) targets.push([x, Infinity, 'smallestBalance']);
+    }
     if (opts.strategy === 'hybrid') {
       for (const s of byApr.filter((s) => utilization(owed(s), s.card.limit) > UTIL_TARGET))
         targets.push([s, owed(s) - UTIL_TARGET * s.card.limit, 'utilization']);
@@ -128,6 +135,8 @@ export function simulate(cards: CreditCard[], cf: CashFlow, opts: SimOptions): S
       if (budget <= 0.005) break;
       const paid = pay(s, Math.min(budget, cap), day, 'extra', reason);
       budget -= paid;
+      // Snowball: the card that picks up a paid-off target's leftover becomes the new target
+      if (opts.strategy === 'snowball' && paid > 0 && owed(s) > 0.005) snowTarget = s.card.id;
     }
   };
 

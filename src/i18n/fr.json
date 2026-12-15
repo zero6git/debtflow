@@ -19,7 +19,7 @@
     },
     "snowball": {
       "label": "Boule de neige",
-      "blurb": "Les minimums d'abord, puis le plus petit solde. La première victoire la plus rapide."
+      "blurb": "Les minimums d'abord, puis le plus petit solde jusqu'à zéro. Habituellement la première victoire la plus rapide."
     },
     "hybrid": {
       "label": "Hybride",
@@ -286,7 +286,7 @@
     "strategies": {
       "title": "Quelle stratégie choisir",
       "avalanche": "Vous voulez payer le moins d'intérêts au total. Le choix par défaut.",
-      "snowball": "Vous avez besoin d'une victoire rapide pour rester motivé : le plus petit solde passe en premier.",
+      "snowball": "Vous avez besoin d'une victoire rapide pour rester motivé : le plus petit solde passe en premier et reste la cible jusqu'à son remboursement.",
       "hybrid": "Votre paie est irrégulière, une échéance tombe juste avant la paie ou vous allez demander du crédit. Coûte un peu plus d'intérêts que l'Avalanche.",
       "note": "Les trois paient d'abord tous les minimums; elles ne diffèrent que par la carte qui reçoit l'argent supplémentaire. Changez quand vous voulez : tous les écrans se mettent à jour."
     },

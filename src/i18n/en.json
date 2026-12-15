@@ -19,7 +19,7 @@
     },
     "snowball": {
       "label": "Snowball",
-      "blurb": "Minimums first, then the smallest balance. Fastest first win."
+      "blurb": "Minimums first, then the smallest balance until it's gone. Usually the quickest first win."
     },
     "hybrid": {
       "label": "Smart Hybrid",
@@ -279,7 +279,7 @@
     "strategies": {
       "title": "Which strategy to pick",
       "avalanche": "You want the lowest total interest. The default choice.",
-      "snowball": "You need a quick win to stay motivated: the smallest balance goes first.",
+      "snowball": "You need a quick win to stay motivated: the smallest balance goes first and stays the target until it's paid off.",
       "hybrid": "Your pay is irregular, a due date falls just before payday, or you're about to apply for credit. Costs a little more interest than Avalanche.",
       "note": "All three pay every minimum first; they only differ in where the extra money goes. Switch any time and every screen updates."
     },

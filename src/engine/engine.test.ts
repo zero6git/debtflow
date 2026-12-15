@@ -116,4 +116,21 @@ describe('simulation', () => {
       expect(a.totalInterest + a.lateFees, `case ${k}`).toBeLessThanOrEqual(s.totalInterest + s.lateFees + 1);
     }
   });
+  it('snowball keeps one target until it is paid off (no switching)', () => {
+    let seed = 9; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let k = 0; k < 60; k++) {
+      const cards = Array.from({ length: 4 }, (_, i) => {
+        const closingDay = 1 + Math.floor(rnd() * 28);
+        return card({ id: 'c' + i, balance: 3000 + Math.round(rnd() * 5000), limit: 9000, apr: [12.99, 29.99][Math.floor(rnd() * 2)], closingDay, dueDay: ((closingDay + 21) % 28) + 1,
+          minRule: { floor: 10, percentOfBalance: [1, 3][Math.floor(rnd() * 2)], includeInterest: rnd() > 0.5 } });
+      });
+      const r = simulate(cards, { monthlyBudget: 900 + Math.round(rnd() * 700), frequency: 'biweekly', nextPayday: '2027-01-08' }, { strategy: 'snowball', extraMonthly: 0, startDate: '2027-01-02' });
+      let prev = '';
+      for (const p of r.payments.filter((x) => x.kind === 'extra')) {
+        const prevDone = prev && r.payoffDates[prev] && r.payoffDates[prev]! <= p.date;
+        if (prev && p.cardId !== prev) expect(prevDone, `case ${k} ${p.date}`).toBeTruthy();
+        prev = p.cardId;
+      }
+    }
+  });
 });
