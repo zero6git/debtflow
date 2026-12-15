@@ -38,6 +38,14 @@ function makeFormat(lng: Lang) {
     },
     /** Day of month as said in a sentence: "28th" / "28", "1st" / "1er". */
     ordinal: (n: number) => (lng === 'fr' ? (n === 1 ? '1er' : String(n)) : enOrdinal(n)),
+    /** A due date said relative to the day a payment is made: "the 28th" in the same month, "Feb 20" in another. */
+    dueWhen: (dueIso: string, payIso: string) => {
+      const d = parseISO(dueIso);
+      const same = dueIso.slice(0, 7) === payIso.slice(0, 7);
+      const ord = lng === 'fr' ? (d.getDate() === 1 ? '1er' : String(d.getDate())) : enOrdinal(d.getDate());
+      if (lng === 'fr') return same ? `le ${ord}` : `le ${ord} ${d.toLocaleDateString(loc, { month: 'short' })}`;
+      return same ? `the ${ord}` : d.toLocaleDateString(loc, { month: 'short', day: 'numeric' });
+    },
     /** Sunday-first short weekday names (Canada starts the week on Sunday in both languages). */
     weekdays: () => Array.from({ length: 7 }, (_, i) => weekdayFmt.format(new Date(2026, 1, 1 + i, 12))),
   };

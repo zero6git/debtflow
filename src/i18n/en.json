@@ -116,9 +116,14 @@
     "noneDebtFree": "No payments this month — you are debt-free.",
     "footnote": "Paydays fund the minimums due before the next paycheque first. Payments are dated on the payday they're made — earlier payments mean fewer days of interest.",
     "payMin": "Pay {{amount}} toward {{card}}",
-    "payMinDue": "Pay {{amount}} toward {{card}} before the {{day}}",
-    "payMinDueFee": "Pay {{amount}} toward {{card}} before the {{day}} to prevent a {{fee}} late fee",
-    "payExtra": "Send an extra {{amount}} to {{card}} — {{reason}}"
+    "payMinDue": "Pay {{amount}} toward {{card}} before {{when}}",
+    "payMinDueFee": "Pay {{amount}} toward {{card}} before {{when}} to prevent a {{fee}} late fee",
+    "payExtra": "Send an extra {{amount}} to {{card}} — {{reason}}",
+    "payMinPartial": "Pay {{amount}} toward {{card}} before {{when}}: that's all the cash left, so {{short}} of the minimum stays unpaid",
+    "late": "Late fee {{fee}}",
+    "lateLine": "{{card}}: {{fee}} late fee projected, {{unpaid}} of the minimum unpaid. Raise the budget or call the issuer before this date.",
+    "lateTitle": "{{card}}: late fee projected",
+    "payMinPart": "Pay {{amount}} toward {{card}}: part of the {{min}} minimum due {{when}}; the rest comes from a later payday"
   },
   "reason": {
     "highestApr": "highest APR ({{apr}}%)",

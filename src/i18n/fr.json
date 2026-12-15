@@ -119,9 +119,14 @@
     "noneDebtFree": "Aucun paiement ce mois-ci — vous n'avez plus de dettes.",
     "footnote": "Chaque paie couvre d'abord les minimums dus avant la paie suivante. Les paiements sont datés du jour de paie où vous les faites — payer plus tôt, c'est moins de jours d'intérêts.",
     "payMin": "Payez {{amount}} sur {{card}}",
-    "payMinDue": "Payez {{amount}} sur {{card}} avant le {{day}}",
-    "payMinDueFee": "Payez {{amount}} sur {{card}} avant le {{day}} pour éviter des frais de retard de {{fee}}",
-    "payExtra": "Versez {{amount}} de plus sur {{card}} — {{reason}}"
+    "payMinDue": "Payez {{amount}} sur {{card}} avant {{when}}",
+    "payMinDueFee": "Payez {{amount}} sur {{card}} avant {{when}} pour éviter des frais de retard de {{fee}}",
+    "payExtra": "Versez {{amount}} de plus sur {{card}} — {{reason}}",
+    "payMinPartial": "Payez {{amount}} sur {{card}} avant {{when}} : c'est tout l'argent disponible, il manquera donc {{short}} sur le minimum",
+    "late": "Retard {{fee}}",
+    "lateLine": "{{card}} : frais de retard de {{fee}} prévus, {{unpaid}} du minimum impayé. Augmentez le budget ou appelez l'émetteur avant cette date.",
+    "lateTitle": "{{card}} : frais de retard prévus",
+    "payMinPart": "Payez {{amount}} sur {{card}} : une partie du minimum de {{min}} dû {{when}}; le reste viendra d'une paie suivante"
   },
   "reason": {
     "highestApr": "taux le plus élevé ({{apr}} %)",

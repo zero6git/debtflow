@@ -23,9 +23,10 @@ export interface DayCell {
   payday: boolean;
   dues: { card: CreditCard; minimum: number }[];
   closes: CreditCard[];
+  lates: { card: CreditCard; fee: number }[];
   actions: Action[];
 }
-export interface Action { iso: string; card: CreditCard; amount: number; kind: 'minimum' | 'extra'; text: string }
+export interface Action { iso: string; card: CreditCard; amount: number; kind: 'minimum' | 'extra' | 'late'; text: string }
 
 export function reasonText(p: Pick<PaymentEvent, 'reason' | 'apr'>, L: Loc) {
   if (p.reason === 'highestApr') return L.t('reason.highestApr', { apr: L.f.num(p.apr ?? 0) });
@@ -40,11 +41,27 @@ export function buildMonth(month: string, cards: CreditCard[], sim: SimResult, L
   const byId = new Map(cards.map((c) => [c.id, c]));
   const paydays = new Set(sim.paydays);
   const actions: Action[] = [];
+  const gridFirst = toISO(gridStart), gridLast = toISO(addDays(gridStart, 41));
+  const inGrid = (iso: string) => iso >= gridFirst && iso <= gridLast;
+  // a minimum that ends in a late fee: same card, late event on its due date
+  const lateFor = new Map(sim.lateEvents.map((e) => [`${e.cardId}|${e.date}`, e]));
+  // how much of each statement's minimum is paid by the end of each payment day (any payment counts toward it)
+  const minFor = new Map(sim.statements.map((st) => [`${st.cardId}|${st.dueDate}`, st.minimumDue]));
+  const paidBy = new Map<string, number>(); // key|date -> cumulative paid through that date
+  {
+    const run = new Map<string, number>();
+    for (const p of sim.payments) {
+      if (!p.dueDate) continue;
+      const k = `${p.cardId}|${p.dueDate}`;
+      run.set(k, (run.get(k) ?? 0) + p.amount);
+      paidBy.set(`${k}|${p.date}`, run.get(k)!);
+    }
+  }
 
-  // merge same-day / same-card / same-kind payments
+  // merge same-day / same-card / same-kind payments (whole grid, so neighbouring-month days aren't blank)
   const merged = new Map<string, PaymentEvent>();
   for (const p of sim.payments) {
-    if (!p.date.startsWith(month)) continue;
+    if (!inGrid(p.date)) continue;
     const k = `${p.date}|${p.cardId}|${p.kind}`;
     const e = merged.get(k);
     if (e) e.amount = round2(e.amount + p.amount);
@@ -58,14 +75,29 @@ export function buildMonth(month: string, cards: CreditCard[], sim: SimResult, L
     if (p.kind === 'extra') text = L.t('calendar.payExtra', { ...base, reason: reasonText(p, L) });
     else if (!p.dueDate) text = L.t('calendar.payMin', base);
     else {
-      const day = L.f.ordinal(parseISO(p.dueDate).getDate());
-      text = card.lateFee
-        ? L.t('calendar.payMinDueFee', { ...base, day, fee: L.f.money(card.lateFee) })
-        : L.t('calendar.payMinDue', { ...base, day });
+      const when = L.f.dueWhen(p.dueDate, p.date);
+      const late = lateFor.get(`${p.cardId}|${p.dueDate}`);
+      const k = `${p.cardId}|${p.dueDate}`;
+      const min = minFor.get(k) ?? 0;
+      const covered = (paidBy.get(`${k}|${p.date}`) ?? 0) >= min - 0.01;
+      text = late
+        ? L.t('calendar.payMinPartial', { ...base, when, short: L.f.money(late.unpaid, true) })
+        : !covered && min > 0
+          ? L.t('calendar.payMinPart', { ...base, when, min: L.f.money(min, true) })
+        : card.lateFee
+          ? L.t('calendar.payMinDueFee', { ...base, when, fee: L.f.money(card.lateFee) })
+          : L.t('calendar.payMinDue', { ...base, when });
     }
     actions.push({ iso: p.date, card, amount: p.amount, kind: p.kind, text });
   }
-  actions.sort((a, b) => a.iso.localeCompare(b.iso) || (a.kind === 'minimum' ? -1 : 1));
+  for (const e of sim.lateEvents) {
+    const card = byId.get(e.cardId);
+    if (!card || !inGrid(e.date)) continue;
+    actions.push({ iso: e.date, card, amount: e.fee, kind: 'late',
+      text: L.t('calendar.lateLine', { card: card.name, fee: L.f.money(e.fee), unpaid: L.f.money(e.unpaid, true) }) });
+  }
+  const rank = { late: 0, minimum: 1, extra: 2 };
+  actions.sort((a, b) => a.iso.localeCompare(b.iso) || rank[a.kind] - rank[b.kind]);
 
   const cells: DayCell[] = [];
   for (let i = 0; i < 42; i++) {
@@ -77,11 +109,13 @@ export function buildMonth(month: string, cards: CreditCard[], sim: SimResult, L
       payday: paydays.has(iso),
       dues: sim.statements.filter((s) => s.dueDate === iso).map((s) => ({ card: byId.get(s.cardId)!, minimum: s.minimumDue })).filter((x) => x.card),
       closes: sim.statements.filter((s) => s.date === iso).map((s) => byId.get(s.cardId)!).filter(Boolean),
-      actions: actions.filter((a) => a.iso === iso),
+      lates: sim.lateEvents.filter((e) => e.date === iso).map((e) => ({ card: byId.get(e.cardId)!, fee: e.fee })).filter((x) => x.card),
+      actions: actions.filter((a) => a.iso === iso && a.kind !== 'late'),
     });
-    if (i >= 34 && addDays(gridStart, i + 1).getMonth() !== m - 1 && (i + 1) % 7 === 0) break;
+    // stop at the end of the week that holds the month's last day (4, 5 or 6 rows)
+    if ((i + 1) % 7 === 0 && addDays(gridStart, i + 1).getMonth() !== m - 1) break;
   }
-  return { cells, actions, paydayCount: sim.paydays.filter((p) => p.startsWith(month)).length };
+  return { cells, actions: actions.filter((a) => a.iso.startsWith(month)), paydayCount: sim.paydays.filter((p) => p.startsWith(month)).length };
 }
 
 /** Due dates that land on payday or the day after leave no cushion for a late deposit. */

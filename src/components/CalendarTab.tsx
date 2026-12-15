@@ -19,7 +19,7 @@ export function CalendarTab({ profile, plan, today }: { profile: Profile; plan: 
     d.setMonth(d.getMonth() + n);
     setMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
   };
-  const monthTotal = actions.reduce((a, x) => a + x.amount, 0);
+  const monthTotal = actions.filter((x) => x.kind !== 'late').reduce((a, x) => a + x.amount, 0);
   const debtFreeBefore = plan.debtFreeDate && month > plan.debtFreeDate.slice(0, 7);
 
   return (
@@ -50,6 +50,12 @@ export function CalendarTab({ profile, plan, today }: { profile: Profile; plan: 
                   <i className={`h-2 w-2 shrink-0 rounded-full ${dot(d.card.id)}`} /><span className="truncate">{t('calendar.due', { amount: f.money(d.minimum) })}</span>
                 </div>
               ))}
+              {c.lates.map((l) => (
+                <div key={`late-${l.card.id}`} title={t('calendar.lateTitle', { card: l.card.name })}
+                  className="mt-1 flex items-center gap-1 rounded border border-amber-400 px-1 py-0.5 font-semibold text-amber-800 dark:text-amber-300">
+                  <i className={`h-2 w-2 shrink-0 rounded-full ${dot(l.card.id)}`} /><span className="truncate">{t('calendar.late', { fee: f.money(l.fee) })}</span>
+                </div>
+              ))}
               {c.actions.map((a, i) => (
                 <div key={i} className="mt-1 flex items-center gap-1" title={a.text}>
                   <i className={`h-2 w-2 shrink-0 rounded-full ${dot(a.card.id)}`} />
@@ -73,7 +79,7 @@ export function CalendarTab({ profile, plan, today }: { profile: Profile; plan: 
         ) : (
           <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
             {actions.map((a, i) => (
-              <li key={i} className="flex items-start gap-3 py-2.5 text-sm">
+              <li key={i} className={`flex items-start gap-3 py-2.5 text-sm ${a.kind === 'late' ? 'rounded-lg bg-amber-50 px-2 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200' : ''}`}>
                 <span className="w-16 shrink-0 font-semibold tabular-nums">{f.date(a.iso, { month: 'short', day: 'numeric' })}</span>
                 <i className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${dot(a.card.id)}`} />
                 <span className={a.kind === 'extra' ? 'text-emerald-800 dark:text-emerald-300' : ''}>{a.text}</span>
