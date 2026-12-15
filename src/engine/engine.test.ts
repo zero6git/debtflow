@@ -72,20 +72,48 @@ describe('simulation', () => {
     expect(r.series.length).toBe(1);
     expect(r.payments.length).toBe(0);
   });
-  it('a tight budget can make the cheapest-interest strategy the dearest overall', () => {
-    const cards = [card({ id: 'a', balance: 6840, limit: 10000, apr: 20.99, closingDay: 3, dueDay: 28, lateFee: 29, minRule: { floor: 10, percentOfBalance: 1, includeInterest: true } }),
-      card({ id: 'b', balance: 3120, limit: 5000, apr: 26.99, closingDay: 18, dueDay: 12, lateFee: 39 }),
-      card({ id: 'c', balance: 1450, limit: 2000, apr: 22.99, closingDay: 25, dueDay: 20, lateFee: 25, minRule: { floor: 25, percentOfBalance: 3, includeInterest: false } })];
-    const r = runAll(cards, { monthlyBudget: 330, frequency: 'biweekly', nextPayday: '2026-12-18' }, '2026-12-14', 0);
-    const cost = (x: { totalInterest: number; lateFees: number }) => x.totalInterest + x.lateFees;
-    expect(r.avalanche.totalInterest).toBeLessThan(r.hybrid.totalInterest);
-    expect(cost(r.hybrid)).toBeLessThan(cost(r.avalanche)); // why the simulator now ranks by interest + fees
-  });
   it('deficit check counts the simulator extra', async () => {
     const { deficitCheck } = await import('./plan');
     const cards = [card({ balance: 5000, limit: 6000 })];
     const cf2 = { ...cf, monthlyBudget: 100 };
     expect(deficitCheck(cards, cf2).shortfall).toBeGreaterThan(0);
     expect(deficitCheck(cards, cf2, 200).shortfall).toBe(0);
+  });
+  it('avalanche: a past-due amount is paid at the next payday, before any extra', () => {
+    // first due date comes before the first paycheque: one miss is unavoidable, but it must not repeat
+    const cards = [card({ id: 'a', balance: 4000, apr: 29.99, closingDay: 1, dueDay: 25 }), card({ id: 'b', balance: 3000, apr: 12, closingDay: 15, dueDay: 10 })];
+    const r = simulate(cards, { monthlyBudget: 700, frequency: 'biweekly', nextPayday: '2027-01-29' }, { strategy: 'avalanche', extraMonthly: 0, startDate: '2027-01-02' });
+    expect(r.lateEvents.length).toBeGreaterThan(0);
+    expect(r.lateEvents.every((e) => e.date < '2027-03-15')).toBe(true);
+  });
+  it('monthly pay: a statement that closes and falls due between paycheques is paid from held cash', () => {
+    // pay on the 4th; statement closes the 7th, due the 2nd: no payday in between
+    const cards = [card({ id: 'a', balance: 4000, apr: 19.99, closingDay: 7, dueDay: 2 }), card({ id: 'b', balance: 2500, apr: 24.99, closingDay: 20, dueDay: 14 })];
+    for (const strategy of ['avalanche', 'snowball', 'hybrid'] as const) {
+      const r = simulate(cards, { monthlyBudget: 900, frequency: 'monthly', nextPayday: '2027-01-04' }, { strategy, extraMonthly: 0, startDate: '2027-01-02' });
+      expect(r.lateEvents.filter((e) => e.date > '2027-03-01'), strategy).toEqual([]);
+    }
+  });
+  it('a minimum that one paycheque cannot cover gets the rest held back (incl. statements closing on a payday)', () => {
+    const cards = [card({ id: 'a', balance: 6800, apr: 29.99, closingDay: 17, dueDay: 10, minRule: { floor: 10, percentOfBalance: 2, includeInterest: false } }),
+      card({ id: 'b', balance: 1300, apr: 22.99, closingDay: 25, dueDay: 20 })];
+    const r = simulate(cards, { monthlyBudget: 300, frequency: 'semimonthly', nextPayday: '2027-01-15' }, { strategy: 'avalanche', extraMonthly: 0, startDate: '2027-01-02' });
+    expect(r.capped).toBe(false);
+    expect(r.lateEvents.filter((e) => e.date > '2027-04-01')).toEqual([]);
+  });
+  it('avalanche never costs more than snowball in total (interest + late fees)', () => {
+    let seed = 5; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let k = 0; k < 60; k++) {
+      const cards = Array.from({ length: 3 }, (_, i) => {
+        const closingDay = 1 + Math.floor(rnd() * 28);
+        return card({ id: 'c' + i, balance: 500 + Math.round(rnd() * 7000), limit: 9000, apr: [12.99, 19.99, 22.99, 29.99][Math.floor(rnd() * 4)],
+          closingDay, dueDay: ((closingDay + 21) % 28) + 1 });
+      });
+      const c2 = { monthlyBudget: 700 + Math.round(rnd() * 600), frequency: 'biweekly' as const, nextPayday: '2027-01-08' };
+      const a = simulate(cards, c2, { strategy: 'avalanche', extraMonthly: 0, startDate: '2027-01-02' });
+      const s = simulate(cards, c2, { strategy: 'snowball', extraMonthly: 0, startDate: '2027-01-02' });
+      if (a.capped || s.capped) continue;
+      expect(a.totalInterest + a.lateFees, `case ${k}`).toBeLessThanOrEqual(s.totalInterest + s.lateFees + 1);
+    }
   });
 });

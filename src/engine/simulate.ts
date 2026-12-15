@@ -55,7 +55,10 @@ export function simulate(cards: CreditCard[], cf: CashFlow, opts: SimOptions): S
     if (a <= 0.004) return 0;
     s.principal -= a;
     if (s.principal < 0) { s.accrued += s.principal; s.principal = 0; }
-    if (s.due) s.due.remaining = Math.max(0, s.due.remaining - a);
+    // a payment clears what is already past due first, then the current statement's minimum
+    const toPast = Math.min(a, s.pastDue);
+    s.pastDue = round2(s.pastDue - toPast);
+    if (s.due) s.due.remaining = Math.max(0, s.due.remaining - (a - toPast));
     cash -= a; totalPaid += a;
     payments.push({ date: toISO(day), cardId: s.card.id, amount: a, kind, dueDate: s.due?.iso, ...(reason ? { reason, apr: s.card.apr } : {}) });
     if (owed(s) < 0.005) {
@@ -69,25 +72,41 @@ export function simulate(cards: CreditCard[], cf: CashFlow, opts: SimOptions): S
   const allocate = (day: Date, nextPay: Date) => {
     // 1. Every issued minimum, earliest due date first. Paying early costs nothing and cuts daily interest.
     //    If cash is short, minimums due before the next paycheque come first, biggest late fee first.
-    const urgent = (s: CardState) => (s.due!.date < nextPay ? 0 : 1);
+    //    Anything already past due is owed now and goes before everything else (it keeps getting reported).
+    const owing = (s: CardState) => s.pastDue + (s.due?.remaining ?? 0);
+    const rank = (s: CardState) => (s.pastDue > 0.005 ? 0 : s.due && s.due.date < nextPay ? 1 : 2);
     const dues = states
-      .filter((s) => s.due && s.due.remaining > 0.005)
-      .sort((a, b) => urgent(a) - urgent(b) || (urgent(a) === 0 ? b.card.lateFee - a.card.lateFee : 0) || a.due!.date.getTime() - b.due!.date.getTime());
-    for (const s of dues) pay(s, s.due!.remaining, day, 'minimum');
+      .filter((s) => owing(s) > 0.005)
+      .sort((a, b) => rank(a) - rank(b) || (rank(a) <= 1 ? b.card.lateFee - a.card.lateFee : 0) ||
+        (a.due?.date.getTime() ?? 0) - (b.due?.date.getTime() ?? 0));
+    for (const s of dues) pay(s, owing(s), day, 'minimum');
     if (opts.strategy === 'minimum') return;
 
     // 2. Hybrid cash-flow guard: hold back the estimated minimum of any statement that closes before the
     //    next paycheck, so a staggered due date can't be starved by an aggressive extra payment.
+    // 2. Hold back cash for minimums of statements that close before the next paycheque.
+    //    Hybrid holds back all of them. Avalanche/Snowball hold back only what the paycheques arriving before each
+    //    due date can't cover, so "minimums first, on time" holds without idling cash the plan doesn't need.
+    const upcoming: { due: Date; amt: number }[] = [];
+    for (const s of states) {
+      if (owed(s) < 0.005) continue;
+      // a statement closing today is processed after the payday, so it counts
+      const close = nextOnOrAfter(day, s.card.closingDay);
+      if (close >= nextPay) continue;
+      const days = diffDays(day, close);
+      const estInterest = s.accrued + owed(s) * dailyPeriodicRate(s.card.apr) * days;
+      upcoming.push({ due: nextAfter(close, s.card.dueDay), amt: minimumPayment(owed(s) + estInterest, s.accrued + estInterest, s.card.minRule) });
+    }
     let reserve = 0;
-    if (opts.strategy === 'hybrid') {
-      for (const s of states) {
-        if (owed(s) < 0.005) continue;
-        const close = nextOnOrAfter(addDays(day, 1), s.card.closingDay);
-        if (close < nextPay) {
-          const days = diffDays(day, close);
-          const estInterest = s.accrued + owed(s) * dailyPeriodicRate(s.card.apr) * days;
-          reserve += minimumPayment(owed(s) + estInterest, s.accrued + estInterest, s.card.minRule);
-        }
+    if (opts.strategy === 'hybrid') reserve = upcoming.reduce((a, u) => a + u.amt, 0);
+    else {
+      upcoming.sort((a, b) => a.due.getTime() - b.due.getTime());
+      let need = 0;
+      for (const u of upcoming) {
+        need += u.amt;
+        let checks = 0; // paycheques after today, on or before this due date (a payday is processed before due dates)
+        for (let q = pi + 1; q < paydays.length && paydays[q] <= u.due; q++) checks++;
+        reserve = Math.max(reserve, need - checks * perCheck);
       }
     }
     let budget = cash - reserve;
@@ -127,6 +146,8 @@ export function simulate(cards: CreditCard[], cf: CashFlow, opts: SimOptions): S
     // 2. due dates
     for (const s of states) {
       if (s.due && sameDay(s.due.date, day)) {
+        // last chance: cash held back from an earlier paycheque pays it today
+        if (s.due.remaining > 0.005 && cash > 0.005) pay(s, s.due.remaining, day, 'minimum');
         if (s.due.remaining > 0.005) {
           const fee = s.card.lateFee;
           s.principal += fee; lateFees += fee;
@@ -153,6 +174,9 @@ export function simulate(cards: CreditCard[], cf: CashFlow, opts: SimOptions): S
       const min = round2(Math.min(s.principal, minimumPayment(s.principal, interest, s.card.minRule) + s.pastDue));
       s.pastDue = 0;
       s.due = { remaining: min, date: dueDate, iso: toISO(dueDate) };
+      // Due before the next paycheque? Pay it now from the cash held back for it (no payday comes in between).
+      const nextPayday = paydays[pi] ?? addDays(day, 31);
+      if (dueDate < nextPayday && cash > 0.005) pay(s, min, day, 'minimum');
       statements.push({ date: toISO(day), cardId: s.card.id, statementBalance: round2(s.principal), interestCharged: round2(interest), minimumDue: min, dueDate: toISO(dueDate) });
     }
     if (dom === dim) series.push(snapshot(states, day));
