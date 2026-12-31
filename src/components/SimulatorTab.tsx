@@ -53,17 +53,17 @@ export function SimulatorTab({ profile, update, sims, baseSims }: Props) {
       <div className="panel">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold">{t('sim.title')}</h2>
-            <p className="text-sm muted">{t('sim.sub', { budget: f.money(profile.cashFlow.monthlyBudget), strategy: strategyName })}</p>
+            <h2 className="text-20 font-bold">{t('sim.title')}</h2>
+            <p className="text-13 muted">{t('sim.sub', { budget: f.money(profile.cashFlow.monthlyBudget), strategy: strategyName })}</p>
           </div>
-          <div className="font-display text-4xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">+{f.money(extra)}<span className="text-base font-medium muted">{t('sim.perMonth')}</span></div>
+          <div className="font-display text-20 font-bold tabular-nums text-emerald-700 dark:text-emerald-400">+{f.money(extra)}<span className="text-16 font-medium muted">{t('sim.perMonth')}</span></div>
         </div>
         <input type="range" min={0} max={500} step={25} value={extra} aria-label={t('sim.sliderLabel')} aria-valuetext={f.money(extra)}
           onChange={(e) => update((p) => ({ ...p, extraMonthly: Number(e.target.value) }))}
-          className="mt-4 h-11 w-full accent-emerald-600" />
-        <div className="flex justify-between text-xs muted"><span>{f.money(0)}</span><span>{f.money(250)}</span><span>{f.money(500)}</span></div>
+          className="mt-4 h-12 w-full accent-emerald-600" />
+        <div className="flex justify-between text-13 muted"><span>{f.money(0)}</span><span>{f.money(250)}</span><span>{f.money(500)}</span></div>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Big label={t('sim.debtFree')} value={plan.debtFreeDate ? f.date(plan.debtFreeDate, { month: 'short', year: 'numeric' }) : t('sim.over40')}
             note={debtFreeNote} />
           <Big label={t('sim.saved')} value={saved == null ? '—' : f.money(saved)} note={savedNote} />
@@ -72,15 +72,15 @@ export function SimulatorTab({ profile, update, sims, baseSims }: Props) {
       </div>
 
       <div className="panel">
-        <h3 className="text-lg font-bold">{t('sim.burndown')}</h3>
-        <div className="mt-3 h-72">
+        <h3 className="text-20 font-bold">{t('sim.burndown')}</h3>
+        <div className="mt-4 h-72">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid stroke="currentColor" strokeOpacity={0.08} vertical={false} />
-              <XAxis dataKey="month" tickFormatter={monthLabel} tick={{ fontSize: 12, fill: 'currentColor' }} interval={Math.max(0, Math.ceil(data.length / 8) - 1)} />
-              <YAxis tickFormatter={(v) => f.compactMoney(Number(v))} tick={{ fontSize: 12, fill: 'currentColor' }} width={56} />
+              <XAxis dataKey="month" tickFormatter={monthLabel} tick={{ fontSize: 13, fill: 'currentColor' }} interval={Math.max(0, Math.ceil(data.length / 8) - 1)} />
+              <YAxis tickFormatter={(v) => f.compactMoney(Number(v))} tick={{ fontSize: 13, fill: 'currentColor' }} width={56} />
               <Tooltip formatter={(v) => f.money(Number(v))} labelFormatter={(l) => monthLabel(String(l))}
-                contentStyle={{ borderRadius: 8, fontSize: 13, background: 'var(--tip-bg)', borderColor: 'var(--tip-line)', color: 'inherit' }} />
+                contentStyle={{ borderRadius: 8, fontSize: 13, padding: 8, background: 'var(--tip-bg)', borderColor: 'var(--tip-line)', color: 'inherit' }} />
               <Legend wrapperStyle={{ fontSize: 13 }} />
               <Area type="monotone" dataKey="plan" name={t('sim.seriesPlan', { amount: f.money(extra) })} stroke="#059669" fill="#10b981" fillOpacity={0.18} strokeWidth={2.5} dot={false} />
               <Line type="monotone" dataKey="base" name={t('sim.seriesBase')} stroke="#64748b" strokeWidth={2} dot={false} />
@@ -92,9 +92,9 @@ export function SimulatorTab({ profile, update, sims, baseSims }: Props) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="panel">
-          <h3 className="text-lg font-bold">{t('sim.stopsTitle')}</h3>
-          <p className="text-xs muted">{t('sim.stopsSub', { zero: f.money(0) })}</p>
-          <ul className="mt-3 space-y-2 text-sm">
+          <h3 className="text-20 font-bold">{t('sim.stopsTitle')}</h3>
+          <p className="text-13 muted">{t('sim.stopsSub', { zero: f.money(0) })}</p>
+          <ul className="mt-4 space-y-2 text-16">
             {profile.cards.map((c) => {
               const d = plan.payoffDates[c.id];
               return (
@@ -108,20 +108,20 @@ export function SimulatorTab({ profile, update, sims, baseSims }: Props) {
         </div>
 
         <div className="panel">
-          <h3 className="text-lg font-bold">{t('sim.compareTitle')}</h3>
-          <p className="text-xs muted">{extra ? t('sim.compareSubExtra', { extra: f.money(extra) }) : t('sim.compareSub')}</p>
-          <ul className="mt-3 space-y-3">
+          <h3 className="text-20 font-bold">{t('sim.compareTitle')}</h3>
+          <p className="text-13 muted">{extra ? t('sim.compareSubExtra', { extra: f.money(extra) }) : t('sim.compareSub')}</p>
+          <ul className="mt-4 space-y-4">
             {compare.map((id) => {
               const s = sims[id];
               const active = id === profile.strategy;
               return (
                 <li key={id}>
                   <button className="w-full text-left" disabled={id === 'minimum'} onClick={() => id !== 'minimum' && update((p) => ({ ...p, strategy: id }))}>
-                    <div className="flex flex-wrap justify-between gap-x-2 text-sm">
+                    <div className="flex flex-wrap justify-between gap-x-2 text-16">
                       <span className={active ? 'font-semibold' : ''}>{t(`strategy.${id}.label`)}</span>
                       <span className="tabular-nums">{costText(s)}{s.debtFreeDate && <> · {f.date(s.debtFreeDate, { month: 'short', year: 'numeric' })}</>}</span>
                     </div>
-                    <div className="mt-1 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div className="mt-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800">
                       <div className={`h-full rounded-full ${id === 'minimum' ? 'bg-amber-400' : active ? 'bg-emerald-600' : 'bg-slate-400'}`} style={{ width: s.capped ? '100%' : `${(planCost(s) / maxCost) * 100}%` }} />
                     </div>
                   </button>
@@ -138,9 +138,9 @@ export function SimulatorTab({ profile, update, sims, baseSims }: Props) {
 function Big({ label, value, note }: { label: string; value: string; note: string }) {
   return (
     <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-950">
-      <div className="text-xs font-medium muted">{label}</div>
+      <div className="text-13 font-medium muted">{label}</div>
       <div className="kpi">{value}</div>
-      <div className="text-xs text-emerald-700 dark:text-emerald-400">{note}</div>
+      <div className="text-13 text-emerald-700 dark:text-emerald-400">{note}</div>
     </div>
   );
 }

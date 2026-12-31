@@ -25,9 +25,9 @@ export function LearnSection({ cards }: { cards: CreditCard[] }) {
   const [fx, setFx] = useState(2.5);
 
   return (
-    <section id="learn" className="space-y-6 scroll-mt-4">
+    <section id="learn" className="space-y-6 scroll-mt-20">
       <div className="max-w-3xl border-t border-slate-200 pt-8 dark:border-slate-800">
-        <h2 className="text-2xl font-bold sm:text-3xl">{t('learn.title')}</h2>
+        <h2 className="text-20 font-bold">{t('learn.title')}</h2>
         <p className="mt-2 muted">{t('learn.lead')}</p>
       </div>
 
@@ -55,10 +55,10 @@ export function LearnSection({ cards }: { cards: CreditCard[] }) {
 
       <TransferCalc cards={live} />
 
-      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs muted">
+      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-13 muted">
         <span>{t('learn.checked', { date: f.date(LAST_CHECKED) })}</span>
-        <a href={t('learn.sourceUrl')} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-emerald-700 underline dark:text-emerald-400">
-          {t('learn.source')}<ExternalLink size={12} />
+        <a href={t('learn.sourceUrl')} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-1 font-semibold text-emerald-700 underline dark:text-emerald-400">
+          {t('learn.source')}<ExternalLink size={16} />
         </a>
       </p>
     </section>
@@ -69,11 +69,11 @@ function Lesson({ title, bullets, yours, always }: { title: string; bullets: str
   const { t } = useLoc();
   return (
     <article className="panel flex flex-col">
-      <h3 className="text-lg font-bold">{title}</h3>
-      <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm">{bullets.map((b, i) => <li key={i}>{b}</li>)}</ul>
+      <h3 className="text-20 font-bold">{title}</h3>
+      <ul className="mt-2 list-disc space-y-2 pl-6 text-16">{bullets.map((b, i) => <li key={i}>{b}</li>)}</ul>
       <div className="mt-auto pt-4">
-        <div className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100">
-          <div className="mb-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">{t('learn.yours')}</div>
+        <div className="rounded-xl bg-emerald-50 p-4 text-16 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100">
+          <div className="mb-1 text-13 font-semibold text-emerald-700 dark:text-emerald-400">{t('learn.yours')}</div>
           {yours ? (typeof yours === 'string' ? <p>{yours}</p> : yours) : !always && <p className="muted">{t('learn.noCards')}</p>}
         </div>
       </div>
@@ -101,9 +101,9 @@ function TransferCalc({ cards }: { cards: CreditCard[] }) {
 
   return (
     <section className="panel">
-      <h3 className="text-lg font-bold">{t('learn.transfer.title')}</h3>
-      <p className="text-sm muted">{t('learn.transfer.lead')}</p>
-      <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <h3 className="text-20 font-bold">{t('learn.transfer.title')}</h3>
+      <p className="text-13 muted">{t('learn.transfer.lead')}</p>
+      <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
         <label className="col-span-2 block md:col-span-4 lg:col-span-1">
           <span className="label">{t('learn.transfer.card')}</span>
           <select className="input" value={src} onChange={(e) => pick(e.target.value)}>
@@ -120,21 +120,21 @@ function TransferCalc({ cards }: { cards: CreditCard[] }) {
         <Field label={t('learn.transfer.afterApr')}><Num value={v.afterApr} onChange={set('afterApr')} unit="%" step={0.01} max={100} /></Field>
       </div>
 
-      <div className="mt-5 space-y-3">
+      <div className="mt-6 space-y-4">
         {([['stay', r.stay, 'bg-slate-400'], ['move', r.move, 'bg-emerald-600']] as const).map(([k, p, color]) => (
           <div key={k}>
-            <div className="flex flex-wrap justify-between gap-x-3 text-sm">
+            <div className="flex flex-wrap justify-between gap-x-4 text-16">
               <span className="font-semibold">{t(`learn.transfer.${k}`)}</span>
               <span className="tabular-nums">{t('learn.transfer.cost', { total: f.money(p.total) })} · {time(p.months)}</span>
             </div>
-            <div className="mt-1 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800">
+            <div className="mt-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800">
               <div className={`h-full rounded-full ${color}`} style={{ width: `${Math.min(100, (p.total / max) * 100)}%` }} />
             </div>
           </div>
         ))}
       </div>
 
-      <div className="mt-4 space-y-1 text-sm">
+      <div className="mt-4 space-y-1 text-16">
         <p className={`font-semibold ${r.saving != null && r.saving > 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-800 dark:text-amber-300'}`}>
           {r.saving == null ? t('learn.transfer.neither')
             : r.saving > 0 ? t('learn.transfer.saves', { amount: f.money(r.saving) })

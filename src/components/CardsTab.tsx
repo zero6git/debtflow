@@ -26,12 +26,12 @@ export function CardsTab({ profile, update, plan, goCalendar }: Props) {
     <div className="space-y-6">
       {def.shortfall > 0 && <DeficitBanner cards={cards} shortfall={def.shortfall} perWeek={def.perWeek} total={def.totalMinimums} />}
       {def.shortfall === 0 && plan.lateEvents.length > 0 && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
-          <CalendarClock className="mt-0.5 shrink-0 text-amber-600" size={20} />
-          <div className="text-sm">
+        <div className="flex items-start gap-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+          <CalendarClock className="mt-1 shrink-0 text-amber-600" size={24} />
+          <div className="text-16">
             <p className="font-semibold">{t('cards.timing', { count: plan.lateEvents.length, fees: f.money(plan.lateFees) })}</p>
             <p className="mt-1">{t('cards.timingFix')}</p>
-            <button className="mt-1 inline-flex min-h-11 items-center gap-1 font-semibold underline" onClick={goCalendar}>{t('cards.seeCalendar')}<ArrowRight size={14} /></button>
+            <button className="mt-1 inline-flex min-h-12 items-center gap-1 font-semibold underline" onClick={goCalendar}>{t('cards.seeCalendar')}<ArrowRight size={16} /></button>
           </div>
         </div>
       )}
@@ -40,10 +40,10 @@ export function CardsTab({ profile, update, plan, goCalendar }: Props) {
         <div className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h2 className="text-xl font-bold">{t('cards.title')}</h2>
-              <p className="text-sm muted">{t('cards.summary', { pct: Math.round(utilization(totalBal, totalLimit) * 100), count: cards.length })}</p>
+              <h2 className="text-20 font-bold">{t('cards.title')}</h2>
+              <p className="text-13 muted">{t('cards.summary', { pct: Math.round(utilization(totalBal, totalLimit) * 100), count: cards.length })}</p>
             </div>
-            <button className="btn" onClick={() => update((p) => ({ ...p, cards: [...p.cards, blankCard()] }))}><Plus size={16} />{t('cards.add')}</button>
+            <button className="btn-ghost" onClick={() => update((p) => ({ ...p, cards: [...p.cards, blankCard()] }))}><Plus size={16} />{t('cards.add')}</button>
           </div>
           {cards.map((c, i) => (
             <CardEditor key={c.id} card={c} index={i} payoff={plan.payoffDates[c.id]} onChange={(patch) => setCard(c.id, patch)}
@@ -52,9 +52,9 @@ export function CardsTab({ profile, update, plan, goCalendar }: Props) {
         </div>
 
         <aside className="space-y-4">
-          <div className="panel lg:sticky lg:top-4">
-            <h2 className="text-lg font-bold">{t('cash.title')}</h2>
-            <div className="mt-3 space-y-3">
+          <div className="panel lg:sticky lg:top-20">
+            <h2 className="text-20 font-bold">{t('cash.title')}</h2>
+            <div className="mt-4 space-y-4">
               <Field label={t('cash.budget')}>
                 <Num value={cashFlow.monthlyBudget} onChange={(v) => setCash({ monthlyBudget: v })} unit="$" />
               </Field>
@@ -67,7 +67,7 @@ export function CardsTab({ profile, update, plan, goCalendar }: Props) {
                 <input type="date" className="input" value={cashFlow.nextPayday} onChange={(e) => e.target.value && setCash({ nextPayday: e.target.value })} />
               </Field>
             </div>
-            <dl className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm dark:border-slate-800">
+            <dl className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-16 dark:border-slate-800">
               {extra > 0 && <Row k={t('cash.extra')} v={`+${f.money(extra)}`} />}
               {extra > 0 && <Row k={t('cash.total')} v={f.money(def.budget)} />}
               <Row k={t('cash.minimums')} v={f.money(def.totalMinimums, true)} />
@@ -103,33 +103,33 @@ function CardEditor({ card, index, payoff, onChange, onRemove }: { card: CreditC
   }, [armed]);
   return (
     <div className="panel">
-      <div className="flex items-start gap-3">
-        <input aria-label={t('cards.name')} className="input h-11 flex-1 font-semibold" value={card.name} onChange={(e) => onChange({ name: e.target.value })}
+      <div className="flex items-start gap-4">
+        <input aria-label={t('cards.name')} className="input h-12 flex-1 font-semibold" value={card.name} onChange={(e) => onChange({ name: e.target.value })}
           placeholder={t('cards.unnamed', { n: index + 1 })}
           onBlur={(e) => { if (!e.target.value.trim()) onChange({ name: t('cards.unnamed', { n: index + 1 }) }); }} />
         {armed ? (
-          <button className="btn-ghost border-amber-400 px-3 text-amber-800 dark:text-amber-300" onClick={onRemove} onBlur={() => setArmed(false)} autoFocus>
+          <button className="btn-ghost border-amber-400 px-4 text-amber-800 dark:text-amber-300" onClick={onRemove} onBlur={() => setArmed(false)} autoFocus>
             <Trash2 size={16} />{t('confirm.remove')}
           </button>
         ) : (
-          <button aria-label={t('cards.remove', { name: card.name })} title={t('cards.remove', { name: card.name })} className="btn-ghost w-11 px-0" onClick={() => setArmed(true)}><Trash2 size={16} /></button>
+          <button aria-label={t('cards.remove', { name: card.name })} title={t('cards.remove', { name: card.name })} className="btn-ghost w-12 px-0" onClick={() => setArmed(true)}><Trash2 size={16} /></button>
         )}
       </div>
 
-      <div className="mt-3">
-        <div className="flex justify-between gap-2 text-xs">
+      <div className="mt-4">
+        <div className="flex justify-between gap-2 text-13">
           <span className="muted">{t('cards.utilization')}</span>
           {card.limit > 0
             ? <span className="font-semibold tabular-nums">{t('cards.ofLimit', { pct: Math.round(u * 100), limit: f.money(card.limit) })}</span>
             : card.balance > 0 && <span className="font-semibold text-amber-700 dark:text-amber-400">{t('cards.noLimit')}</span>}
         </div>
-        <div className="relative mt-1 h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+        <div className="relative mt-1 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
           <div className={`h-full rounded-full ${color}`} style={{ width: `${Math.min(100, u * 100)}%` }} />
           <div className="absolute inset-y-0 left-[30%] w-px bg-slate-500/60" title={t('cards.line30')} />
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Field label={t('cards.balance')}><Num value={card.balance} onChange={(v) => onChange({ balance: v })} unit="$" /></Field>
         <Field label={t('cards.limit')}><Num value={card.limit} onChange={(v) => onChange({ limit: v })} unit="$" /></Field>
         <Field label={t('cards.apr')}><Num value={card.apr} onChange={(v) => onChange({ apr: v })} unit="%" step={0.01} max={100} /></Field>
@@ -140,13 +140,13 @@ function CardEditor({ card, index, payoff, onChange, onRemove }: { card: CreditC
         <Field label={t('cards.minPct')}><Num value={rule.percentOfBalance} onChange={(v) => onChange({ minRule: { ...rule, percentOfBalance: v } })} unit="%" step={0.5} max={100} /></Field>
       </div>
       {dueGap(card) < 21 && (
-        <p className="mt-3 flex items-start gap-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
-          <AlertTriangle size={16} className="mt-0.5 shrink-0" />{t('cards.dueGap', { days: dueGap(card) })}
+        <p className="mt-4 flex items-start gap-2 rounded-lg bg-amber-50 p-2 text-16 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+          <AlertTriangle size={16} className="mt-1 shrink-0" />{t('cards.dueGap', { days: dueGap(card) })}
         </p>
       )}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-        <label className="flex min-h-11 cursor-pointer items-center gap-2">
-          <input type="checkbox" className="h-5 w-5 accent-emerald-600" checked={rule.includeInterest} onChange={(e) => onChange({ minRule: { ...rule, includeInterest: e.target.checked } })} />
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-16">
+        <label className="flex min-h-12 cursor-pointer items-center gap-2">
+          <input type="checkbox" className="h-6 w-6 accent-emerald-600" checked={rule.includeInterest} onChange={(e) => onChange({ minRule: { ...rule, includeInterest: e.target.checked } })} />
           {t('cards.minInterest')}
         </label>
         <span className="muted">
@@ -174,22 +174,22 @@ function DeficitBanner({ cards, shortfall, perWeek, total }: { cards: CreditCard
   };
   const b = { b: <b /> };
   return (
-    <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
-      <div className="flex items-start gap-3">
-        <AlertTriangle className="mt-1 shrink-0 text-amber-600" size={22} />
-        <div className="space-y-3">
-          <h2 className="text-xl font-bold">{t('deficit.title', { amount: f.money(shortfall, true) })}</h2>
-          <p className="text-sm">{t('deficit.intro', { total: f.money(total, true) })}</p>
-          <ol className="list-decimal space-y-1 pl-5 text-sm">
+    <div className="rounded-2xl border border-amber-300 bg-amber-50 p-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+      <div className="flex items-start gap-4">
+        <AlertTriangle className="mt-1 shrink-0 text-amber-600" size={24} />
+        <div className="space-y-4">
+          <h2 className="text-20 font-bold">{t('deficit.title', { amount: f.money(shortfall, true) })}</h2>
+          <p className="text-16">{t('deficit.intro', { total: f.money(total, true) })}</p>
+          <ol className="list-decimal space-y-1 pl-6 text-16">
             <li><Trans i18nKey="deficit.step1" values={{ perWeek: f.money(perWeek) }} components={b} /></li>
             <li><Trans i18nKey="deficit.step2" values={{ card: hi?.name ?? t('deficit.step2Fallback') }} components={b} /></li>
             <li><Trans i18nKey="deficit.step3" components={b} /></li>
             <li>{t('deficit.step4')}</li>
           </ol>
           {hi && (
-            <div className="rounded-lg bg-white/70 p-3 text-sm dark:bg-slate-900/60">
+            <div className="rounded-lg bg-white p-4 text-16 dark:bg-slate-900">
               <p>{script}</p>
-              <button className="btn-ghost mt-2 h-10" onClick={copy}><Copy size={14} />{copied ? t('deficit.copied') : t('deficit.copy')}</button>
+              <button className="btn-ghost mt-2 h-10" onClick={copy}><Copy size={16} />{copied ? t('deficit.copied') : t('deficit.copy')}</button>
             </div>
           )}
         </div>
@@ -219,12 +219,12 @@ export function Num({ value, onChange, unit, step = 1, min = 0, max }: { value: 
   };
   return (
     <div className="relative">
-      {lead && <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm muted">{unit}</span>}
-      <input type="number" inputMode="decimal" className={`input ${lead ? 'pl-6' : ''} ${trail ? 'pr-7' : ''}`}
+      {lead && <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-13 muted">{unit}</span>}
+      <input type="number" inputMode="decimal" className={`input ${lead ? 'pl-8' : ''} ${trail ? 'pr-8' : ''}`}
         value={draft ?? (Number.isFinite(value) ? String(value) : '0')} step={step} min={min} max={max}
         onChange={(e) => { setDraft(e.target.value); commit(e.target.value); }}
         onBlur={() => { if (draft !== null && !Number.isFinite(parseFloat(draft))) onChange(min); setDraft(null); }} />
-      {trail && <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm muted">{unit}</span>}
+      {trail && <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-13 muted">{unit}</span>}
     </div>
   );
 }
